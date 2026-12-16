@@ -1,0 +1,87 @@
+@use '../abstracts/mixins' as *;
+
+// ─── Carrusel de bucles (.prz-carrusel): sección, flechas y fila con scroll ───────────────────
+.prz-seccion--servicios.wp-block-group {
+	overflow-x: clip;
+}
+
+// Flechas: Button/Icon-outline (56 × 56, borde blanco)
+.prz-carrusel__flechas.wp-block-buttons {
+	flex-wrap: nowrap;
+	gap: 0.5rem;
+	margin: 0;
+
+	.wp-block-button__link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 56px;
+		height: 56px;
+		padding: 0;
+		overflow: hidden;
+		border: 1px solid var(--wp--preset--color--neutral-white);
+		background: transparent;
+		color: var(--wp--preset--color--neutral-white);
+		font-size: 0;
+		cursor: pointer;
+
+		&::before {
+			content: '';
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: url(./assets/icons/arrow-right-figma.svg) center / contain no-repeat;
+		}
+
+		&:hover {
+			background-color: var(--wp--preset--color--neutral-white);
+			color: var(--wp--preset--color--primary-100);
+		}
+	}
+
+	.prz-carrusel__prev .wp-block-button__link::before {
+		mask-image: url(./assets/icons/arrow-left-figma.svg);
+	}
+}
+
+.wp-block-query.prz-carrusel {
+	// A sangre: la fila ocupa todo el ancho de la pantalla y las tarjetas se centran en ella
+	// (!important: el layout «constrained» de core fuerza margin auto con !important)
+	width: 100vw;
+	max-width: none;
+	margin-inline: calc(50% - 50vw) !important;
+
+	.wp-block-post-template {
+		--prz-carrusel-card: min(27.5rem, 85vw); // 440px
+
+		position: relative;
+		display: flex;
+		gap: var(--wp--preset--spacing--30);
+		margin: 0;
+		// Hueco a los lados para que la primera y la última tarjeta puedan quedar centradas
+		padding: 0 calc(50% - var(--prz-carrusel-card) / 2);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		list-style: none;
+		cursor: grab;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		&.is-arrastrando {
+			scroll-snap-type: none;
+			cursor: grabbing;
+			user-select: none;
+		}
+
+		> li {
+			flex: none;
+			width: var(--prz-carrusel-card);
+			margin: 0;
+			scroll-snap-align: center;
+		}
+	}
+}

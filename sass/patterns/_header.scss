@@ -1,0 +1,66 @@
+@use '../abstracts/mixins' as *;
+
+// Header (Figma: Parts/Header). Va superpuesto al hero de cada página:
+// en Figma está dentro del hero, 24px por debajo del borde superior.
+// El posicionamiento va en el elemento <header> de la template part para que no ocupe alto
+// ni empuje el contenido (el hero arranca en el borde superior de la página).
+.wp-site-blocks > header.wp-block-template-part:has(.prz-header) {
+	position: fixed;
+	inset: var(--wp--preset--spacing--20) 0 auto; // spacing/1,5 = 24px
+	z-index: 10;
+	margin: 0;
+
+	+ * {
+		margin-block-start: 0;
+	}
+}
+
+body.admin-bar .wp-site-blocks > header.wp-block-template-part:has(.prz-header) {
+	top: calc(var(--wp--preset--spacing--20) + var(--wp-admin--admin-bar--height, 32px));
+}
+
+.prz-header {
+	background: transparent;
+
+	.prz-header__inner {
+		gap: var(--wp--preset--spacing--10);
+	}
+
+	// Pastilla de navegación: Neutral/Black al 80 % (relleno literal en Figma).
+	.prz-header__nav {
+		gap: var(--wp--preset--spacing--30); // spacing/2
+		padding: 0.5rem var(--wp--preset--spacing--30) 0.5rem var(--wp--preset--spacing--20); // 8 · 32 · 8 · 24
+		border-radius: var(--wp--custom--border-radius--05);
+		background: rgba(0, 0, 0, 0.62);
+		//backdrop-filter: blur(4px);
+	}
+
+	.prz-header__actions {
+		gap: var(--wp--preset--spacing--10); // spacing/1
+		flex-wrap: nowrap;
+	}
+}
+
+.prz-logo {
+	margin: 0;
+	line-height: 0;
+
+	img {
+		display: block;
+		height: auto;
+	}
+}
+
+
+
+@media ($below-tablet) {
+	.prz-header .prz-header__actions .prz-btn--white {
+		display: none; // en pantallas estrechas solo queda «Solicitar presupuesto»
+	}
+}
+
+@media ($below-mobile) {
+	.prz-header .prz-header__actions {
+		display: none;
+	}
+}

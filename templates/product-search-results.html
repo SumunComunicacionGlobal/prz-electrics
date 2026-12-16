@@ -1,0 +1,87 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:cover {"url":"/wp-content/themes/prz-electrics/assets/videos/bg-lines-animated.mp4","dimRatio":0,"overlayColor":"primary-100","isUserOverlayColor":true,"backgroundType":"video","isDark":true,"metadata":{"name":"Hero tienda"},"align":"full","className":"prz-hero prz-hero--oscuro prz-fondo-reticula","layout":{"type":"constrained"},"anchor":"hero"} -->
+<div id="hero" class="wp-block-cover alignfull is-dark prz-hero prz-hero--oscuro prz-fondo-reticula"><video class="wp-block-cover__video-background intrinsic-ignore" autoplay muted loop playsinline src="/wp-content/themes/prz-electrics/assets/videos/bg-lines-animated.mp4" data-object-fit="cover"></video><span aria-hidden="true" class="wp-block-cover__background has-primary-100-background-color has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"className":"prz-hero__texto prz-hero__texto--ancho","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-hero__texto prz-hero__texto--ancho"><!-- wp:paragraph {"className":"prz-tag prz-tag--md"} -->
+<p class="prz-tag prz-tag--md">Loxone Partner Gold · soporte técnico incluido</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"is-style-display","textColor":"neutral-white"} -->
+<h1 class="wp-block-heading is-style-display has-neutral-white-color has-text-color">Tienda de componentes y repuestos de <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color prz-resaltado">domótica Loxone</mark></h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"is-style-big","textColor":"neutral-30"} -->
+<p class="is-style-big has-neutral-30-color has-text-color">Miniserver, extensiones, pulsadores, sensores y accesorios originales para ampliar o mantener tu instalación, con el asesoramiento de quien la instala.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"className":"prz-hero__ctas"} -->
+<div class="wp-block-buttons prz-hero__ctas"><!-- wp:button {"backgroundColor":"neutral-white","textColor":"primary"} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-primary-color has-neutral-white-background-color has-text-color has-background wp-element-button" href="#catalogo">Ver catálogo</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"textColor":"foreground-invert","className":"is-style-outline prz-btn--white","style":{"border":{"color":"var:preset|color|neutral-white"}}} -->
+<div class="wp-block-button is-style-outline prz-btn--white"><a class="wp-block-button__link has-foreground-invert-color has-text-color has-border-color wp-element-button" href="/contacto/" style="border-color:var(--wp--preset--color--neutral-white)">Preguntar por una pieza</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:template-part {"slug":"breadcrumbs","tagName":"nav","className":"prz-migas-part"} /-->
+
+<!-- wp:group {"tagName":"main","metadata":{"name":"Contenido"},"className":"prz-main","layout":{"type":"default"}} -->
+<main class="wp-block-group prz-main"><!-- wp:group {"metadata":{"name":"Qué puedes comprar (catálogo)"},"anchor":"catalogo","align":"full","className":"prz-seccion prz-seccion--tienda","backgroundColor":"background","layout":{"type":"constrained"}} -->
+<div id="catalogo" class="wp-block-group alignfull prz-seccion prz-seccion--tienda has-background-background-color has-background"><!-- wp:columns {"verticalAlignment":"bottom","className":"prz-section-heading prz-seccion__encabezado"} -->
+<div class="wp-block-columns are-vertically-aligned-bottom prz-section-heading prz-seccion__encabezado"><!-- wp:column {"verticalAlignment":"bottom","className":"prz-section-heading__titulo"} -->
+<div class="wp-block-column is-vertically-aligned-bottom prz-section-heading__titulo"><!-- wp:paragraph {"className":"prz-eyebrow prz-eyebrow--claro","fontSize":"caption"} -->
+<p class="prz-eyebrow prz-eyebrow--claro has-caption-font-size">Catálogo</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qué puedes comprar</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"bottom","className":"prz-section-heading__descripcion"} -->
+<div class="wp-block-column is-vertically-aligned-bottom prz-section-heading__descripcion"><!-- wp:paragraph {"className":"is-style-big","textColor":"foreground-medium"} -->
+<p class="is-style-big has-foreground-medium-color has-text-color">Componentes originales Loxone para obra nueva, ampliaciones y repuestos. Si no encuentras una referencia, te la conseguimos.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:group {"metadata":{"name":"Tienda"},"className":"prz-tienda","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-tienda"><!-- wp:pattern {"slug":"prz-electrics/hidden-tienda-sidebar"} /-->
+
+<!-- wp:group {"metadata":{"name":"Productos"},"className":"prz-tienda__productos","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-tienda__productos"><!-- wp:group {"metadata":{"name":"Barra · resultados y orden"},"className":"prz-tienda__barra","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group prz-tienda__barra"><!-- wp:woocommerce/product-results-count /-->
+
+<!-- wp:woocommerce/catalog-sorting /--></div>
+<!-- /wp:group -->
+
+<!-- wp:woocommerce/product-collection {"queryId":21,"query":{"perPage":6,"pages":0,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":true,"taxQuery":[],"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":true},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"collection":"woocommerce/product-collection/product-catalog","className":"prz-listado-productos"} -->
+<div class="wp-block-woocommerce-product-collection prz-listado-productos"><!-- wp:woocommerce/product-template {"className":"prz-rejilla-productos"} -->
+<!-- wp:pattern {"slug":"prz-electrics/hidden-card-producto"} /-->
+<!-- /wp:woocommerce/product-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"none","className":"prz-paginacion","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":" "} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":" "} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:woocommerce/product-collection-no-results -->
+<!-- wp:paragraph {"textColor":"foreground-medium"} -->
+<p class="has-foreground-medium-color has-text-color">No hay productos que coincidan con tu búsqueda. Si buscas una referencia concreta, pregúntanos y te la conseguimos.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:woocommerce/product-collection-no-results --></div>
+<!-- /wp:woocommerce/product-collection --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"prz-electrics/hidden-tienda-garantias"} /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer-pie","tagName":"footer"} /-->

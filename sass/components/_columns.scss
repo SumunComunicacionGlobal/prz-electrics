@@ -1,0 +1,17 @@
+@use '../abstracts/mixins' as *;
+
+// ─── Columnas: todas se apilan por debajo de 992px ($below-tablet) ───────
+// Core las apila por debajo de 782px; aquí se adelanta a tablet para todo el sitio.
+// Las columnas con «Apilar en móvil» desactivado (.is-not-stacked-on-mobile) no se apilan.
+// !important: core fija flex-wrap: nowrap !important desde 782px y las columnas
+// con ancho fijo llevan flex-basis en línea.
+.wp-block-columns:not(.is-not-stacked-on-mobile) {
+	@media ($below-laptop) {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+			flex-grow: 0;
+		}
+	}
+}

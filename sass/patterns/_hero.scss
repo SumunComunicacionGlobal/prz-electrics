@@ -1,0 +1,251 @@
+@use '../abstracts/mixins' as *;
+
+// Heros (Figma: «01 · Hero …» de cada pantalla). Todos son bloques Cover a sangre:
+// - .prz-hero--estandar: template part «hero» (título + extracto), basado en «11b · Ficha de proyecto».
+// - .prz-hero--inicio: Cover propio en el contenido de Inicio (plantilla «No hero»).
+// El header va en posición absoluta encima: el padding superior deja su hueco
+// (24px de margen + 49,6px de header + la separación de Figma).
+
+.wp-site-blocks > .prz-hero-part,
+.wp-site-blocks > .prz-main,
+.prz-main > .entry-content > .prz-hero:first-child,
+.prz-main--no-hero {
+	margin-block-start: 0;
+}
+
+.wp-block-cover.prz-hero {
+	align-items: flex-end;
+	margin-block: 0;
+	padding: 0;
+	background-color: var(--wp--preset--color--primary-100); // sin imagen destacada: fondo oscuro de Figma
+	color: var(--wp--preset--color--neutral-white);
+
+	// Capa de color al 62 % (Figma: «Primary/100» o negro a 0,62 sobre la foto).
+	.wp-block-cover__background.has-background-dim-60 {
+		opacity: 0.62;
+	}
+
+	.wp-block-cover__inner-container {
+		width: 100%;
+	}
+
+	h1 {
+		margin: 0;
+	}
+}
+
+// Hero estándar
+.wp-block-cover.prz-hero--estandar {
+	min-height: 0;
+	padding-block: calc(var(--wp--preset--spacing--20) + 49.6px + 7rem) 6rem; // header + spacing/7 · spacing/6
+
+	@media ($below-tablet) {
+		padding-block: calc(var(--wp--preset--spacing--20) + 49.6px + var(--wp--preset--spacing--60)) var(--wp--preset--spacing--60);
+	}
+
+	.prz-hero__contenido.wp-block-columns {
+		gap: var(--wp--preset--spacing--60); // spacing-large = 64px
+		justify-content: space-between;
+		margin: 0;
+	}
+
+	.prz-hero__titulo {
+		max-width: 53.75rem; // 860px en Figma
+	}
+
+	.prz-hero__resumen p {
+		margin: 0;
+	}
+}
+
+// Hero de Inicio
+.wp-block-cover.prz-hero--inicio {
+	padding-block: calc(var(--wp--preset--spacing--20) + 49.6px + var(--wp--preset--spacing--30)) 6rem; // spacing/6 abajo
+	
+	span.wp-block-cover__background {
+		background: linear-gradient(0deg, #020F0E 0.39%, rgba(15, 59, 54, 0.50) 99.58%) !important;
+		opacity: 1 !important;
+	}
+
+	@media ($below-tablet) {
+		min-height: 0 !important;
+		padding-block-end: var(--wp--preset--spacing--60);
+	}
+
+	.wp-block-cover__inner-container {
+		padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
+	}
+
+	.prz-hero__contenido.wp-block-columns {
+		gap: 4.5rem; // margin-medium = 72px
+		margin: 0;
+		justify-content: space-between;
+
+		@media ($below-tablet) {
+			gap: var(--wp--preset--spacing--40);
+		}
+	}
+
+	.prz-hero__texto {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--30); // spacing/2
+		max-width: 51.25rem; // 820px
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-hero__panel-col {
+		max-width: 26.25rem;
+
+		.prz-panel-dato.wp-block-group {
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem; // spacing/05
+
+			> * {
+				margin: 0;
+			}
+
+			.prz-panel-dato__titulo--grande {
+				font-weight: 700; // Heading/H3
+			}
+		}
+
+		.prz-panel-dato--linea.wp-block-group {
+			gap: 0.25rem; // spacing/025
+			padding-top: var(--wp--preset--spacing--10);
+			border-top: 1px solid var(--wp--preset--color--primary-80);
+		}
+
+		.prz-panel-cristal .prz-link-flecha {
+			text-align: left;
+		}
+		
+	}
+
+	.prz-hero__entradilla {
+		max-width: 41.25rem; // 660px en Figma
+	}
+
+	.prz-hero__sellos {
+		white-space: pre-wrap;
+	}
+
+}
+
+// Resaltado del H1: el texto entre *asteriscos* del campo hero_title va en Primary/30
+// (inc/smn_hooks.php lo convierte en <mark class="prz-resaltado">).
+.prz-resaltado,
+mark.prz-resaltado {
+	background: none;
+	color: var(--wp--preset--color--primary-30);
+}
+
+// Panel de cristal (Figma: «Panel · dos caminos» / «Panel · PRZ en …»)
+.prz-panel-cristal {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10); // spacing/1
+	padding: var(--wp--preset--spacing--30); // spacing/2
+	border: 1px solid var(--wp--preset--color--primary-80);
+	border-radius: var(--wp--custom--border-radius--1-5);
+	background-color: var(--wp--custom--card--overlay);
+	backdrop-filter: blur(4px);
+
+	@media ($below-tablet) {
+		padding: var(--wp--preset--spacing--10);
+	}
+
+	> * {
+		margin: 0 !important;
+	}
+
+	.prz-panel-cristal__titulo {
+		line-height: var(--wp--custom--line-height--headings);
+	}
+
+	.prz-panel-cristal__antetitulo {
+		line-height: var(--wp--custom--line-height--tiny);
+		text-transform: uppercase;
+	}
+
+	ul.prz-lista.prz-lista--panel {
+		gap: var(--wp--preset--spacing--10);
+
+		li {
+			border-bottom-color: var(--wp--preset--color--primary-80);
+			color: var(--wp--preset--color--neutral-40);
+			font-size: var(--wp--preset--font-size--small);
+
+			strong {
+				display: block;
+				color: var(--wp--preset--color--neutral-white);
+				font-size: var(--wp--preset--font-size--heading-6);
+				font-weight: 700; // Heading/H6
+				line-height: var(--wp--custom--line-height--headings);
+			}
+		}
+	}
+}
+
+// Tarjetas «camino»: imagen de fondo con el recorte de Figma (104,2 % × 448,31 %).
+.prz-camino {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem; // spacing/05
+	padding: var(--wp--preset--spacing--20); // spacing/1,5
+	border-radius: var(--wp--custom--border-radius--1);
+	background-repeat: no-repeat;
+
+	> * {
+		width: 100%;
+		margin: 0 !important;
+	}
+
+	.prz-camino__etiqueta {
+		line-height: var(--wp--custom--line-height--tiny);
+		text-transform: uppercase;
+	}
+
+	.prz-camino__titulo {
+		font-weight: 500; // Heading/H4
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+}
+
+// Button/Link: texto blanco con flecha de 24px a 8px
+.prz-link-flecha {
+	text-align: right;
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem; // spacing/05
+		color: var(--wp--preset--color--foreground-invert);
+		font-size: var(--wp--preset--font-size--body);
+		line-height: var(--wp--custom--line-height--normal);
+		text-decoration: none;
+
+		&::after {
+			content: '';
+			flex: none;
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: url(./assets/icons/arrow-right-figma.svg) center / contain no-repeat;
+			transition: transform 0.2s ease;
+		}
+
+		&:hover::after {
+			transform: translateX(4px);
+		}
+	}
+}
+
+.home #hero {
+	position: relative;
+}

@@ -1,0 +1,609 @@
+@use '../abstracts/mixins' as *;
+
+// Empresa y Contacto (Figma: 12 · Empresa y 13 · Contacto).
+// Reutilizan el hero de servicio, las migas, Section/Heading y el patrón EyeBrow.
+
+
+
+// ─── Tags en fila ──────────────────────────────────────────────────────
+.prz-tags.wp-block-group {
+	flex-wrap: wrap;
+	gap: 0.5rem;
+
+	> * {
+		margin: 0;
+	}
+}
+
+// ─── Áreas de trabajo (Card/Image con enlace) ──────────────────────────
+.prz-areas.wp-block-columns {
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+}
+
+
+
+.prz-seccion--areas > .prz-seccion__encabezado,
+.prz-seccion--oficina > .prz-seccion__encabezado,
+.prz-seccion--credenciales > .prz-seccion__encabezado,
+.prz-seccion--canales > .prz-seccion__encabezado {
+	margin-block-end: var(--wp--preset--spacing--60) !important;
+}
+
+// ─── Oficina técnica ───────────────────────────────────────────────────
+.prz-seccion--oficina {
+	padding-block-end: 0;
+}
+
+.prz-oficina.wp-block-columns {
+	gap: var(--wp--preset--spacing--30);
+	align-items: stretch !important;
+	margin: 0;
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+.prz-oficina__imagen .wp-block-image {
+	height: 100%;
+	margin: 0;
+
+	img {
+		width: 100%;
+		height: 100%;
+		min-height: 20rem;
+		border-radius: var(--wp--custom--card--radius);
+		object-fit: cover;
+	}
+}
+
+.prz-oficina__bloques.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10);
+}
+
+.prz-bloque-icono.wp-block-group {
+	flex-wrap: nowrap !important;
+	align-items: flex-start !important;
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+	padding: var(--wp--preset--spacing--30);
+	border-radius: var(--wp--custom--card--radius);
+
+	.prz-bloque-icono__texto {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 0.5rem;
+
+		> * {
+			margin: 0;
+		}
+
+		h3 {
+			font-weight: 500; // Heading/H4
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+	}
+}
+
+// Icono en círculo Primary/10 de 56px con el icono a 28px
+.prz-icono-circulo.wp-block-group {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	margin: 0;
+	border-radius: var(--wp--custom--border-radius--rounded);
+	background-color: var(--wp--preset--color--primary-10);
+
+	.wp-block-image,
+	figure {
+		margin: 0;
+	}
+
+	img {
+		display: block;
+		width: 28px;
+		height: 28px;
+	}
+}
+
+
+
+.prz-composicion.wp-block-column {
+	display: flex;
+	flex: 0 0 auto !important;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10);
+	width: auto;
+}
+
+.prz-composicion__fila.wp-block-group {
+	flex-wrap: nowrap !important;
+	align-items: flex-end;
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+}
+
+.prz-composicion__fila--centro.wp-block-group {
+	align-items: stretch;
+	gap: var(--wp--preset--spacing--10);
+}
+
+.prz-mensaje.wp-block-group {
+	margin: 0;
+	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20);
+	border-radius: var(--wp--custom--border-radius--1-5);
+
+	p {
+		margin: 0;
+		font-weight: 500;
+		line-height: var(--wp--custom--line-height--headings);
+	}
+}
+
+.prz-mensaje--degradado.wp-block-group {
+	width: 274px;
+	background: var(--wp--preset--gradient--card-color);
+}
+
+.prz-composicion__logo.wp-block-group {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 116px;
+	height: 72px;
+	margin: 0;
+	padding: 0 var(--wp--preset--spacing--20);
+	border-radius: var(--wp--custom--card--radius);
+}
+
+.prz-composicion__decorativo.wp-block-image {
+	flex: 1;
+	margin: 0;
+
+	img {
+		width: 100%;
+		height: 72px;
+		border-radius: var(--wp--custom--card--radius);
+		object-fit: cover;
+	}
+}
+
+// Persona recortada sobre una pastilla Primary/10 (202 × 115) que la sobresale por arriba
+.prz-persona.wp-block-group {
+	position: relative;
+	flex: none;
+	width: 202px;
+	height: 115px;
+	margin: 0;
+	border-radius: var(--wp--custom--border-radius--rounded);
+	background-color: var(--wp--preset--color--primary-10);
+
+	.prz-persona__img {
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		width: 231.6px;
+		height: 184.8px;
+		margin: 0;
+		transform: translateX(-50%);
+		mask: url(./assets/icons/persona-mascara.svg) 14.4px 0 / 201.6px 184.8px no-repeat;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: top center;
+		}
+	}
+}
+
+
+
+.prz-cifras.wp-block-group {
+	flex-wrap: nowrap !important;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+
+	@media ($below-mobile) {
+		flex-wrap: wrap !important;
+	}
+}
+
+.prz-cifra.wp-block-group {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5rem;
+	min-width: 10rem;
+	margin: 0;
+	padding-top: var(--wp--preset--spacing--20);
+	border-top: 1px solid var(--wp--preset--color--neutral-30);
+
+	> * {
+		margin: 0;
+	}
+
+	.prz-cifra__valor {
+		font-weight: 200; // Display/1
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+}
+
+.prz-cifra--oscura.wp-block-group {
+	padding-top: var(--wp--preset--spacing--10);
+	border-top-color: var(--wp--preset--color--primary-80);
+
+	.prz-cifra__valor {
+		font-weight: 500; // Heading/H2
+	}
+}
+
+.prz-equipo-oficina__ctas.wp-block-group {
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wp--preset--spacing--30);
+	padding-top: var(--wp--preset--spacing--10);
+
+	> * {
+		margin: 0;
+	}
+}
+
+// ─── Quién va a estar en tu instalación (oscura) ───────────────────────
+.prz-quien.wp-block-columns {
+	gap: 6rem;
+	margin: 0;
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+		gap: var(--wp--preset--spacing--60);
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+.prz-quien__texto.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--30);
+
+	> * {
+		margin: 0;
+	}
+
+	h2 {
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	.prz-cifras {
+		width: 100%;
+	}
+}
+
+.prz-quien__img.wp-block-image {
+	margin: 0;
+
+	img {
+		width: 100%;
+		height: 37.5rem; // 600px
+		border-radius: var(--wp--custom--card--radius);
+		object-fit: cover;
+
+		@media ($below-mobile) {
+			height: 20rem;
+		}
+	}
+}
+
+// ─── Credenciales ──────────────────────────────────────────────────────
+.prz-credenciales.wp-block-columns {
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+
+	@media ($below-desktop) {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex: 1 1 14rem !important;
+		}
+	}
+}
+
+.prz-credencial.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30);
+	padding: var(--wp--preset--spacing--30);
+	border-radius: var(--wp--custom--card--radius);
+
+	> * {
+		margin: 0;
+	}
+
+	.prz-credencial__texto {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-link-flecha {
+		text-align: left;
+	}
+}
+
+// ─── Zona de trabajo (Section/WorkPlace) ───────────────────────────────
+// Fondo: imagen al 50 % sobre blanco.
+.prz-seccion--zona.wp-block-group {
+	position: relative;
+	isolation: isolate;
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: color-mix(in srgb, var(--wp--preset--color--neutral-white) 50%, transparent);
+	}
+}
+
+.prz-zona.wp-block-columns {
+	gap: 6rem;
+	margin: 0;
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+		gap: var(--wp--preset--spacing--60);
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+.prz-zona__texto.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--30);
+
+	> * {
+		margin: 0;
+	}
+
+	h2 {
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+}
+
+.prz-zona__datos.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--20);
+	padding: 3rem; // spacing-medium
+	border-radius: var(--wp--custom--card--radius);
+
+	> * {
+		margin: 0;
+	}
+
+	h3 {
+		font-weight: 500;
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	@media ($below-mobile) {
+		padding: var(--wp--preset--spacing--30);
+	}
+}
+
+.prz-dato-linea.wp-block-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	width: 100%;
+	margin: 0;
+	padding-top: var(--wp--preset--spacing--10);
+	border-top: 1px solid var(--wp--preset--color--neutral-30);
+
+	> * {
+		margin: 0;
+	}
+
+	.prz-dato-linea__etiqueta {
+		color: var(--wp--preset--color--foreground-medium);
+		font-size: var(--wp--preset--font-size--caption);
+		line-height: var(--wp--custom--line-height--tiny);
+		text-transform: uppercase;
+	}
+
+	.prz-dato-linea__valor {
+		color: var(--wp--preset--color--foreground);
+		font-size: var(--wp--preset--font-size--big);
+		font-weight: 500;
+		line-height: var(--wp--custom--line-height--headings);
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+}
+
+// Button/Solid-Icon LG: botón con flecha a la derecha
+.wp-block-button.prz-btn--icono .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20) var(--wp--preset--spacing--10) var(--wp--preset--spacing--30);
+
+	&::after {
+		content: '';
+		width: 24px;
+		height: 24px;
+		background-color: currentColor;
+		mask: url(./assets/icons/arrow-right-figma.svg) center / contain no-repeat;
+	}
+}
+
+// ─── Contacto ──────────────────────────────────────────────────────────
+.wp-block-cover.prz-hero--contacto .prz-contacto.wp-block-columns {
+	gap: var(--wp--preset--spacing--60);
+	margin: 0;
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+.prz-contacto__texto.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--30);
+
+	> * {
+		margin: 0;
+	}
+
+	h1 {
+		margin: 0;
+	}
+}
+
+.prz-directos.wp-block-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	width: 100%;
+	padding-top: var(--wp--preset--spacing--10);
+
+	> * {
+		margin: 0;
+	}
+}
+
+.prz-directo.wp-block-group {
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	padding-block: var(--wp--preset--spacing--20);
+	border-bottom: 1px solid var(--wp--preset--color--primary-80);
+
+	> * {
+		margin: 0;
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	.prz-directo__etiqueta {
+		text-transform: uppercase;
+	}
+
+	.prz-directo__valor {
+		font-weight: 500; // Heading/H4
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+}
+
+.prz-contacto__form.wp-block-column {
+	padding: 3rem; // spacing-medium
+	border-radius: var(--wp--custom--card--radius);
+
+	@media ($below-mobile) {
+		padding: var(--wp--preset--spacing--30);
+	}
+}
+
+// Canales de contacto
+.prz-canales.wp-block-columns {
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+
+	@media ($below-desktop) {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex: 1 1 16rem !important;
+		}
+	}
+}
+
+.prz-canal.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--30);
+	padding: 3rem var(--wp--preset--spacing--30); // 48 · 32
+	border-radius: var(--wp--custom--card--radius);
+
+	> * {
+		margin: 0;
+	}
+
+	.prz-canal__texto {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--10);
+
+		> * {
+			margin: 0;
+		}
+
+		h3 {
+			font-weight: 500; // Heading/H5
+			line-height: var(--wp--custom--line-height--headings);
+			overflow-wrap: anywhere;
+		}
+	}
+
+	.prz-canal__etiqueta {
+		line-height: var(--wp--custom--line-height--tiny);
+		text-transform: uppercase;
+	}
+
+	.prz-link-flecha {
+		text-align: left;
+	}
+}
+
+
+
+// Hero de Contacto: el Cover va en el contenido y necesita el padding global (móvil)
+.wp-block-cover.prz-hero--contacto .wp-block-cover__inner-container {
+	padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
+}
+
+// La composición de mensajes y personas tiene medidas fijas de Figma: en móvil se reduce entera.
+@media ($below-mobile) {
+	.prz-composicion.wp-block-column {
+		zoom: 0.7;
+	}
+}

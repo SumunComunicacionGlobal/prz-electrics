@@ -1,0 +1,159 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:cover {"url":"/wp-content/themes/prz-electrics/assets/videos/bg-lines-animated.mp4","dimRatio":0,"overlayColor":"primary-100","isUserOverlayColor":true,"backgroundType":"video","isDark":true,"metadata":{"name":"Hero ficha de proyecto"},"align":"full","className":"prz-hero prz-hero--oscuro prz-fondo-reticula prz-hero--ficha","layout":{"type":"constrained"},"anchor":"hero"} -->
+<div id="hero" class="wp-block-cover alignfull is-dark prz-hero prz-hero--oscuro prz-fondo-reticula prz-hero--ficha"><video class="wp-block-cover__video-background intrinsic-ignore" autoplay muted loop playsinline src="/wp-content/themes/prz-electrics/assets/videos/bg-lines-animated.mp4" data-object-fit="cover"></video><span aria-hidden="true" class="wp-block-cover__background has-primary-100-background-color has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:columns {"verticalAlignment":"bottom","className":"prz-hero__contenido"} -->
+<div class="wp-block-columns are-vertically-aligned-bottom prz-hero__contenido"><!-- wp:column {"verticalAlignment":"bottom","className":"prz-hero__titulo"} -->
+<div class="wp-block-column is-vertically-aligned-bottom prz-hero__titulo"><!-- wp:post-terms {"term":"tipo-proyecto","separator":"","className":"prz-terminos-tag prz-terminos-tag--md"} /-->
+
+<!-- wp:heading {"level":1,"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"hero_title"}}}},"textColor":"neutral-white"} -->
+<h1 class="wp-block-heading has-neutral-white-color has-text-color">Título del proyecto</h1>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"bottom","width":"420px","className":"prz-hero__resumen"} -->
+<div class="wp-block-column is-vertically-aligned-bottom prz-hero__resumen" style="flex-basis:420px"><!-- wp:post-excerpt {"className":"is-style-big","textColor":"neutral-30"} /-->
+
+<!-- wp:group {"metadata":{"name":"Datos rápidos"},"className":"prz-hero__datos","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group prz-hero__datos"><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"localidad"}}}},"className":"prz-tag"} -->
+<p class="prz-tag">Localidad</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"cliente"}}}},"className":"prz-tag"} -->
+<p class="prz-tag">Cliente</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"anio"}}}},"className":"prz-tag"} -->
+<p class="prz-tag">Año</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:template-part {"slug":"breadcrumbs","tagName":"nav","className":"prz-migas-part"} /-->
+
+<!-- wp:group {"tagName":"main","metadata":{"name":"Contenido"},"className":"prz-main","layout":{"type":"default"}} -->
+<main class="wp-block-group prz-main"><!-- wp:group {"metadata":{"name":"Imagen principal"},"align":"full","className":"prz-seccion prz-seccion--imagen","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull prz-seccion prz-seccion--imagen"><!-- wp:post-featured-image {"height":"680px","className":"prz-imagen-principal"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"metadata":{"name":"Contenido y ficha técnica"},"align":"full","className":"prz-seccion prz-seccion--ficha","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull prz-seccion prz-seccion--ficha"><!-- wp:columns {"className":"prz-ficha"} -->
+<div class="wp-block-columns prz-ficha"><!-- wp:column {"className":"prz-ficha__texto"} -->
+<div class="wp-block-column prz-ficha__texto"><!-- wp:post-content {"className":"prz-contenido-proyecto","layout":{"type":"default"}} /--></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"440px","className":"prz-ficha__tecnica"} -->
+<div class="wp-block-column prz-ficha__tecnica" style="flex-basis:440px"><!-- wp:group {"metadata":{"name":"Ficha técnica del proyecto"},"className":"prz-ficha-tecnica","backgroundColor":"primary-100","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-ficha-tecnica has-primary-100-background-color has-background"><!-- wp:heading {"level":2,"textColor":"neutral-white","fontSize":"heading-4","className":"prz-ficha-tecnica__titulo"} -->
+<h2 class="wp-block-heading prz-ficha-tecnica__titulo has-neutral-white-color has-text-color has-heading-4-font-size">Ficha técnica del proyecto</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"prz-dato","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-dato"><!-- wp:paragraph {"className":"prz-dato__etiqueta"} -->
+<p class="prz-dato__etiqueta">Cliente</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"cliente"}}}},"className":"prz-dato__valor"} -->
+<p class="prz-dato__valor">Cliente</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"prz-dato","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-dato"><!-- wp:paragraph {"className":"prz-dato__etiqueta"} -->
+<p class="prz-dato__etiqueta">Localidad</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"localidad"}}}},"className":"prz-dato__valor"} -->
+<p class="prz-dato__valor">Localidad</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"prz-dato","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-dato"><!-- wp:paragraph {"className":"prz-dato__etiqueta"} -->
+<p class="prz-dato__etiqueta">Año</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"anio"}}}},"className":"prz-dato__valor"} -->
+<p class="prz-dato__valor">Año</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"prz-dato","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-dato"><!-- wp:paragraph {"className":"prz-dato__etiqueta"} -->
+<p class="prz-dato__etiqueta">Plazo</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"plazo"}}}},"className":"prz-dato__valor"} -->
+<p class="prz-dato__valor">Plazo</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"prz-dato","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-dato"><!-- wp:paragraph {"className":"prz-dato__etiqueta"} -->
+<p class="prz-dato__etiqueta">Alcance</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"alcance"}}}},"className":"prz-dato__valor"} -->
+<p class="prz-dato__valor">Alcance</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"prz-dato","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-dato"><!-- wp:paragraph {"className":"prz-dato__etiqueta"} -->
+<p class="prz-dato__etiqueta">Servicio</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"servicio"}}}},"className":"prz-dato__valor"} -->
+<p class="prz-dato__valor">Servicio</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons {"className":"prz-ficha-tecnica__ctas"} -->
+<div class="wp-block-buttons prz-ficha-tecnica__ctas"><!-- wp:button {"backgroundColor":"neutral-white","textColor":"primary","width":100} -->
+<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link has-primary-color has-neutral-white-background-color has-text-color has-background wp-element-button" href="/contacto/">Solicitar presupuesto</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:shortcode -->
+[prz_galeria_proyecto]
+<!-- /wp:shortcode -->
+
+<!-- wp:group {"metadata":{"name":"Section/Projects"},"align":"full","className":"prz-seccion prz-seccion--proyectos","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull prz-seccion prz-seccion--proyectos"><!-- wp:group {"metadata":{"name":"Encabezado"},"className":"prz-seccion__encabezado","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group prz-seccion__encabezado"><!-- wp:group {"className":"prz-seccion__titulo","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-seccion__titulo"><!-- wp:paragraph {"className":"prz-eyebrow prz-eyebrow--claro","fontSize":"caption"} -->
+<p class="prz-eyebrow prz-eyebrow--claro has-caption-font-size">Proyectos</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Otros proyectos</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/proyectos/">Ver todos los proyectos</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":12,"query":{"perPage":3,"pages":0,"offset":0,"postType":"proyecto","order":"desc","orderBy":"date","inherit":false,"przExcluirActual":true},"className":"prz-otros-proyectos","layout":{"type":"default"}} -->
+<div class="wp-block-query prz-otros-proyectos"><!-- wp:post-template {"className":"prz-rejilla-proyectos","layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:pattern {"slug":"prz-electrics/hidden-card-proyecto"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"textColor":"foreground-medium"} -->
+<p class="has-foreground-medium-color has-text-color">Pronto publicaremos más proyectos.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

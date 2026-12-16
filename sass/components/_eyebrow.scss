@@ -1,0 +1,10 @@
+// EyeBrow (Figma: componente «Eyebrow» 2422:3709) — patrón sincronizado «EyeBrow» con
+// sobrescrituras: icono dot-square en Primary/30 + texto Body/Caption en mayúsculas.
+// El color del texto se hereda de la sección (blanco en las oscuras).
+// Icono: assets/icons/dot-square.svg (Figma «dot-square», 24 × 24 con el cuadrado a 16,67 %).
+
+.prz-eyebrow-sync {
+	.is-dark & p {
+		color: inherit !important;
+	}	
+}

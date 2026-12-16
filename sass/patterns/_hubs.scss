@@ -1,0 +1,767 @@
+@use '../abstracts/mixins' as *;
+
+// ═══ 02 · Ingenierías · 03 · Domótica · 04 · Vivienda · 00 · Inicio ═══
+// Reutilizan _servicios, _empresa e _industria; aquí solo lo nuevo.
+
+.prz-seccion {
+	margin-block: 0 !important;
+	padding-block: 7rem; // margin-large = 112px
+
+	@media ($below-tablet) {
+		padding-block: var(--wp--preset--spacing--80);
+	}
+}
+
+
+
+///Viejo Old
+
+// Titular del hero como H1 (Ingenierías: Heading/H1 Light)
+.wp-block-cover.prz-hero h1.prz-hero__titular--h1 {
+	margin: 0;
+	font-weight: 300;
+	line-height: var(--wp--custom--line-height--tiny);
+}
+
+// Valores en verde claro (dot-square Primary/30)
+.prz-valor--claro.prz-valor::before,
+.prz-valores--claro .prz-valor::before {
+	background-color: var(--wp--preset--color--primary-30);
+}
+
+.prz-oficina-ind__texto .prz-valores {
+	width: 100%;
+}
+
+// ─── Composición abajo a la izquierda (Ingenierías · Vivienda) ─────────
+.wp-block-cover.prz-oficina-ind__imagen--abajo .prz-composicion__fila {
+	top: auto;
+	bottom: var(--wp--preset--spacing--30);
+
+	@media ($below-tablet) {
+		top: auto;
+		bottom: var(--wp--preset--spacing--20);
+	}
+}
+
+.prz-mensaje.wp-block-group .prz-mensaje__antetitulo {
+	margin-bottom: 0.5rem;
+	font-weight: 400;
+	line-height: var(--wp--custom--line-height--tiny);
+	text-transform: uppercase;
+}
+
+.prz-mensaje.wp-block-group .prz-link-flecha {
+	margin-top: var(--wp--preset--spacing--10);
+	text-align: left;
+}
+
+// ─── Garantías (tarjetas oscuras con icono) ────────────────────────────
+.prz-garantias.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10);
+}
+
+.prz-garantia.wp-block-group {
+	flex-wrap: nowrap !important;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+	padding: var(--wp--preset--spacing--30);
+	border: 1px solid var(--wp--preset--color--primary-80);
+	border-radius: var(--wp--custom--card--radius);
+	background-color: color-mix(in srgb, var(--wp--preset--color--primary-80) 80%, transparent);
+	backdrop-filter: blur(4px);
+
+	.prz-garantia__texto {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 0.5rem;
+
+		> * {
+			margin: 0;
+		}
+
+		h3 {
+			font-weight: 500;
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+	}
+
+	@media ($below-mobile) {
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--20);
+		padding: var(--wp--preset--spacing--20);
+	}
+}
+
+// Icono en círculo oscuro: el SVG se pinta en Primary/30 con máscara
+.prz-icono-circulo--oscuro.wp-block-group {
+	background-color: var(--wp--preset--color--primary-100);
+
+	.prz-icono-circulo__img {
+		width: 28px;
+		height: 28px;
+		background-color: var(--wp--preset--color--primary-30);
+		mask: var(--prz-icono) center / contain no-repeat;
+
+		img {
+			opacity: 0;
+		}
+	}
+}
+
+.prz-icono--doc-seguro { --prz-icono: url(./assets/icons/doc-seguro.svg); }
+.prz-icono--doc-cae { --prz-icono: url(./assets/icons/doc-cae.svg); }
+.prz-icono--doc-prevencion { --prz-icono: url(./assets/icons/doc-prevencion.svg); }
+
+.prz-documentos.wp-block-columns {
+	gap: 6rem;
+	align-items: center !important;
+	margin: 0;
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+		gap: var(--wp--preset--spacing--60);
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+// ─── Pasos numerados (Cómo trabajamos en tu obra) ──────────────────────
+.prz-pasos.wp-block-columns {
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+}
+
+.prz-paso.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--20);
+	padding-top: var(--wp--preset--spacing--30);
+	border-top: 1px solid var(--wp--preset--color--neutral-30);
+
+	> * {
+		margin: 0;
+	}
+
+	.prz-paso__num {
+		font-weight: 200; // Display/1
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	h3 {
+		font-weight: 500;
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+}
+
+// ─── Rejilla de 3 Card Services (Otras partidas) ───────────────────────
+.prz-rejilla-servicios.wp-block-post-template {
+	gap: var(--wp--preset--spacing--30);
+
+	.wp-block-cover.prz-card-servicio {
+		min-height: 30rem; // 480px
+	}
+}
+
+// ─── Banda «Deja la vivienda preparada para domótica» ──────────────────
+.prz-banda-domotica.wp-block-columns {
+	gap: var(--wp--preset--spacing--60);
+	align-items: center !important;
+	margin: 0;
+	padding: var(--wp--preset--spacing--60);
+	border: 1px solid var(--wp--preset--color--primary);
+	border-radius: var(--wp--custom--card--radius);
+	background-color: var(--wp--preset--color--primary-80);
+
+	.prz-banda-domotica__texto {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--30);
+
+		> * {
+			margin: 0;
+		}
+
+		h2 {
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+
+		.wp-block-buttons {
+			align-items: center;
+			gap: var(--wp--preset--spacing--30);
+		}
+	}
+
+	.prz-banda-domotica__img img {
+		width: 100%;
+		height: auto;
+	}
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+		padding: var(--wp--preset--spacing--30);
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+// ─── Domótica · Qué puedes controlar (carrusel con vídeo) ──────────────
+.prz-controles__cabecera.wp-block-group {
+	justify-content: space-between;
+	align-items: flex-end;
+	margin-block-end: var(--wp--preset--spacing--60) !important;
+
+	> * {
+		margin: 0;
+	}
+
+	h2 {
+		margin: 0;
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	.prz-controles__logo img {
+		width: 200px;
+		height: auto;
+	}
+}
+
+.prz-controles.wp-block-group {
+	display: flex;
+	flex-wrap: nowrap !important;
+	gap: var(--wp--preset--spacing--30);
+	margin: 0;
+	overflow-x: auto;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.wp-block-cover.prz-control {
+	flex: 0 0 26.8rem; // 429px
+	align-items: stretch;
+	min-height: 35rem; // 560px
+	margin: 0;
+	padding: var(--wp--preset--spacing--30);
+	overflow: hidden;
+	border-radius: var(--wp--custom--card--radius);
+	scroll-snap-align: start;
+	transition: flex-basis 0.4s ease;
+
+	.wp-block-cover__background {
+		opacity: 1 !important;
+		background-color: var(--wp--custom--card--overlay);
+		transition: opacity 0.4s ease;
+	}
+
+	.wp-block-cover__inner-container {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--wp--preset--spacing--30);
+	}
+
+	&.is-activo {
+		flex-basis: 55.7rem; // 891px
+
+		.wp-block-cover__background {
+			opacity: 0 !important;
+		}
+	}
+
+	.prz-control__top {
+		justify-content: space-between;
+		align-items: flex-start;
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-control__icono {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 64px;
+		height: 64px;
+		border-radius: var(--wp--custom--border-radius--rounded);
+		background-color: var(--wp--preset--color--primary-10);
+
+		img {
+			width: 32px;
+			height: 32px;
+		}
+	}
+
+	.prz-control__num {
+		font-weight: 500;
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	.prz-control__texto {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--10);
+		max-width: 32.5rem;
+
+		> * {
+			margin: 0;
+		}
+
+		h3 {
+			font-weight: 700;
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+
+		.prz-link-flecha {
+			text-align: left;
+		}
+	}
+
+	@media ($below-mobile) {
+		flex-basis: 85vw;
+		min-height: 30rem;
+
+		&.is-activo {
+			flex-basis: 85vw;
+		}
+	}
+}
+
+.prz-controles__flechas.wp-block-buttons {
+	gap: var(--wp--preset--spacing--10);
+	margin-top: var(--wp--preset--spacing--60) !important;
+
+	.wp-block-button__link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 56px;
+		height: 56px;
+		padding: 0;
+		border: 1px solid var(--wp--preset--color--primary-80);
+		background: transparent;
+		color: var(--wp--preset--color--primary-80);
+		font-size: 0;
+		cursor: pointer;
+
+		&::before {
+			content: '';
+			width: 40px;
+			height: 40px;
+			background-color: currentColor;
+			mask: url(./assets/icons/arrow-right-figma.svg) center / 24px no-repeat;
+		}
+
+		&:hover {
+			background-color: var(--wp--preset--color--primary-80);
+			color: var(--wp--preset--color--primary-10);
+		}
+	}
+
+	.prz-controles__prev .wp-block-button__link::before {
+		mask-image: url(./assets/icons/arrow-left-figma.svg);
+	}
+}
+
+// ─── Domótica · Smart home ─────────────────────────────────────────────
+.prz-smart.wp-block-columns {
+	gap: var(--wp--preset--spacing--60);
+	align-items: center !important;
+	margin: 0;
+
+	.prz-smart__texto {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--30);
+		max-width: 35rem;
+
+		> * {
+			margin: 0;
+		}
+
+		h2 {
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+
+		.prz-perfil {
+			width: 100%;
+		}
+
+		.prz-link-flecha {
+			text-align: left;
+		}
+	}
+
+	.prz-smart__img img {
+		width: 100%;
+		max-height: 35rem;
+		object-fit: contain;
+	}
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+// ─── Showroom de Domótica ──────────────────────────────────────────────
+.prz-showroom-dom.wp-block-columns {
+	gap: var(--wp--preset--spacing--30);
+	align-items: center !important;
+	margin: 0;
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+.prz-showroom-dom__imagenes.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30);
+
+	.wp-block-image {
+		margin: 0;
+
+		img {
+			width: 100%;
+			border-radius: var(--wp--custom--card--radius);
+			object-fit: cover;
+		}
+	}
+
+	.prz-showroom-dom__img-1 img {
+		height: 27.5rem;
+	}
+
+	.prz-showroom-dom__img-2 img {
+		height: 17.5rem;
+	}
+}
+
+.prz-showroom-dom__detalle.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: 3rem;
+
+	> * {
+		margin: 0;
+	}
+
+	.wp-block-buttons {
+		align-items: center;
+		gap: var(--wp--preset--spacing--30);
+	}
+}
+
+.prz-acordeon.wp-block-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+
+	> * {
+		margin: 0;
+	}
+}
+
+.wp-block-details.prz-acordeon__item {
+	margin: 0;
+	border-bottom: 1px solid var(--wp--preset--color--neutral-30);
+
+	summary {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: var(--wp--preset--spacing--10);
+		font-weight: 700;
+		line-height: var(--wp--custom--line-height--normal);
+		list-style: none;
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			content: '';
+			flex: none;
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: url(./assets/icons/chevron-right.svg) center / 24px no-repeat;
+			transform: rotate(90deg);
+			transition: transform 0.2s ease;
+		}
+	}
+
+	&[open] summary::after {
+		transform: rotate(-90deg);
+	}
+
+	> p {
+		margin: 0;
+		padding: var(--wp--preset--spacing--10);
+		color: var(--wp--preset--color--foreground-medium);
+	}
+}
+
+.prz-visita.wp-block-group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10);
+	padding: var(--wp--preset--spacing--30);
+	border-radius: var(--wp--custom--card--radius);
+
+	> * {
+		margin: 0;
+	}
+
+	.prz-visita__titulo {
+		font-weight: 700;
+		line-height: var(--wp--custom--line-height--headings);
+	}
+
+	.prz-tags .prz-tag {
+		height: 16px;
+		font-size: 10px;
+		line-height: 16px;
+	}
+}
+
+// ─── Tienda online (banda con degradado) ───────────────────────────────
+.prz-seccion--tienda-banda.wp-block-group {
+	padding-top: 0;
+}
+
+.prz-banda-tienda.wp-block-columns {
+	gap: var(--wp--preset--spacing--60);
+	align-items: center !important;
+	margin: 0;
+	padding: var(--wp--preset--spacing--60);
+	border-radius: var(--wp--custom--card--radius);
+	background: var(--wp--preset--gradient--card-color);
+
+	.prz-banda-tienda__texto {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--30);
+
+		> * {
+			margin: 0;
+		}
+
+		h2 {
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+	}
+
+	.prz-banda-tienda__img img {
+		width: 100%;
+		height: 22.5rem;
+		border-radius: var(--wp--custom--card--radius);
+		object-fit: cover;
+	}
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+		padding: var(--wp--preset--spacing--30);
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+// ─── Loxone (banda blanca) ─────────────────────────────────────────────
+.prz-seccion--loxone .prz-banda-blanca h2 {
+	line-height: var(--wp--custom--line-height--tiny);
+}
+
+.prz-servicios-home__listado.wp-block-column {
+	position: sticky;
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--30);
+	padding-top: 4.5rem; // margin-medium
+
+	> * {
+		margin: 0;
+	}
+
+	h2 {
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	@media ($below-tablet) {
+		position: static;
+		padding-top: 0;
+	}
+}
+
+ul.prz-anclas {
+
+	li {
+		border-bottom: 1px solid var(--wp--preset--color--neutral-30);
+		padding: 0 0 var(--wp--preset--spacing--10);
+		
+
+		&:first-child {
+			padding-top: var(--wp--preset--spacing--10);
+		}
+
+		&::before {
+			content: none;
+		}
+	}
+
+	a {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--10);
+		color: var(--wp--preset--color--foreground);
+		text-decoration: none;
+
+		&::before {
+			content: '';
+			flex: none;
+			width: 16px;
+			height: 16px;
+			margin-top: 4px;
+			border-radius: 2px;
+			background-color: var(--wp--preset--color--neutral-40);
+			transform: scale(0.667);
+		}
+
+		&.is-activo::before,
+		&:hover::before {
+			background-color: var(--wp--preset--color--primary-30);
+		}
+	}
+
+	@media ($below-tablet) {
+		display: none;
+	}
+}
+
+.prz-servicios-home__lista.wp-block-post-template {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	> li {
+		margin: 0;
+		scroll-margin-top: var(--wp--preset--spacing--80);
+	}
+
+	.wp-block-cover.prz-card-servicio {
+		min-height: 27.5rem; // 440px
+		border: 2px solid transparent;
+		transition: border-color 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	> li.is-activo .wp-block-cover.prz-card-servicio {
+		border-color: var(--wp--preset--color--primary-30);
+		box-shadow: 0 4px 8px var(--wp--preset--color--primary-10);
+	}
+}
+
+
+
+// ─── Ajustes comunes ───────────────────────────────────────────────────
+.wp-block-cover.prz-card-area.prz-card-area--partida {
+	min-height: 38.75rem; // 620px
+
+	@media ($below-mobile) {
+		min-height: 30rem;
+	}
+}
+
+.prz-oficina-ind__ctas.wp-block-group {
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wp--preset--spacing--30);
+
+	> * {
+		margin: 0;
+	}
+}
+
+.prz-seccion--tienda-banda.wp-block-group {
+	padding-block: 0;
+}
+
+// Panel del hero de Domótica: tarjeta con imagen (Card/blog)
+.prz-panel-cristal.prz-panel-cristal--card {
+	padding: 0.5rem;
+
+	.prz-panel-card {
+		display: flex;
+		flex-direction: column;
+		padding: 0.5rem;
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-panel-card__img {
+		margin: 0;
+
+		img {
+			width: 100%;
+			height: 13rem;
+			border-radius: var(--wp--custom--border-radius--1);
+			object-fit: cover;
+		}
+	}
+
+	.prz-panel-card__texto {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: var(--wp--preset--spacing--10) 0.5rem;
+
+		> * {
+			margin: 0;
+		}
+
+		.prz-link-flecha {
+			padding-top: var(--wp--preset--spacing--10);
+			text-align: left;
+		}
+	}
+}
+
+.prz-seccion--pasos > .prz-seccion__encabezado,
+.prz-seccion--otras-partidas > .prz-seccion__encabezado,
+.prz-seccion--showroom-dom > .prz-seccion__encabezado {
+	margin-block-end: var(--wp--preset--spacing--60) !important;
+}

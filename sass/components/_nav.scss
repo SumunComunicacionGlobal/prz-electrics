@@ -1,0 +1,185 @@
+@use '../abstracts/mixins' as *;
+
+
+// Menú principal
+.prz-nav.wp-block-navigation {
+
+	a,
+	.wp-block-navigation-item__content {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.current-menu-item > a,
+	.current-menu-ancestor > button,
+	a:hover,
+	button:hover {
+		color: var(--wp--preset--color--primary-30); // ítem activo en Figma
+	}
+
+	// «Servicios»: en Figma el desplegable lleva un punto cuadrado Primary/10 de 6px en lugar de flecha,
+	// a 4px (spacing/025) del texto. El icono es hermano del botón: se mete en su padding derecho.
+	.wp-block-navigation-item.open-on-click .wp-block-navigation-submenu__toggle {
+		padding-right: calc(0.25rem + 6px);
+	}
+
+	.wp-block-navigation__submenu-icon {
+		flex: none;
+		align-self: center;
+		width: 6px;
+		height: 6px;
+		margin: 0 0 0 -6px;
+		padding: 0;
+		border-radius: 1px;
+		background-color: var(--wp--preset--color--primary-10);
+		pointer-events: none;
+
+		svg {
+			display: none;
+		}
+	}
+
+	// Submenú
+	.wp-block-navigation__submenu-container {
+		min-width: 16rem;
+		padding: 0.5rem;
+		border: 0 !important;
+		border-radius: var(--wp--custom--border-radius--05);
+		background: rgba(0, 0, 0, 0.62);
+
+		.wp-block-navigation-item__content {
+			padding: 0.5rem var(--wp--preset--spacing--20);
+		}
+	}
+
+}
+
+
+body.scrolled .prz-header {
+
+    transition: opacity 0.3s ease;
+
+    .wp-block-buttons.prz-header__actions {
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .prz-logo.wp-block-site-logo {
+        scale: 0.8;
+    }
+
+    .prz-nav.wp-block-navigation {
+        gap: 0;
+
+        // Hamburguesa visible, con entrada suave
+        .wp-block-navigation__responsive-container-open:not(.always-shown) {
+            display: flex;
+            animation: prz-nav-hamburguesa 0.3s ease 0.15s both;
+        }
+
+        // Lista plegada mientras el menú no esté abierto
+        .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+            max-width: 0;
+            overflow: hidden; // solo plegado: desplegado no debe recortar el submenú de «Servicios»
+            opacity: 0;
+            visibility: hidden;
+            transition:
+                max-width 0.4s ease,
+                opacity 0.2s ease,
+                visibility 0s linear 0.4s;
+        }
+    }
+
+}
+
+.prz-nav.wp-block-navigation {
+    transition: gap 0.4s ease;
+
+    .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+        max-width: 50rem; // mayor que el menú desplegado, para poder animar hasta 0
+        transition:
+            max-width 0.4s ease,
+            opacity 0.3s ease 0.15s,
+            visibility 0s linear 0s;
+    }
+}
+
+.prz-logo.wp-block-site-logo {
+    transform-origin: center left;
+    transition: scale 0.3s ease;
+}
+
+
+@keyframes prz-nav-hamburguesa {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prz-nav.wp-block-navigation,
+    .prz-nav.wp-block-navigation .wp-block-navigation__responsive-container {
+        transition: none !important;
+    }
+
+    body.scrolled .prz-nav.wp-block-navigation .wp-block-navigation__responsive-container-open {
+        animation: none;
+    }
+}
+
+
+// ─── Superposición de navegación (menú abierto, móvil y escritorio) ───────
+// Las columnas de #mega-menu--main y #mega-menu--secondary entran escalonadas:
+// bajan desde arriba hasta su posición y aparecen con opacidad. La animación se
+// dispara cada vez que se abre el menú (.is-menu-open), porque el contenido pasa de
+// oculto a visible.
+$prz-mega-menu-retardo-inicial: 0.15s; // tras el fundido del propio menú
+$prz-mega-menu-escalon: 0.08s;         // entre columna y columna
+$prz-mega-menu-columnas-main: 4;
+
+.wp-block-navigation__responsive-container.is-menu-open {
+
+    #mega-menu--main > .wp-block-column,
+    #mega-menu--secondary > .wp-block-column {
+        animation: prz-mega-menu-entrada 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    // Main: columnas 1 a 4
+    @for $i from 1 through $prz-mega-menu-columnas-main {
+        #mega-menu--main > .wp-block-column:nth-child(#{$i}) {
+            animation-delay: $prz-mega-menu-retardo-inicial + ($i - 1) * $prz-mega-menu-escalon;
+        }
+    }
+
+    // Secondary: continúa la secuencia después de las de main
+    @for $i from 1 through 3 {
+        #mega-menu--secondary > .wp-block-column:nth-child(#{$i}) {
+            animation-delay: $prz-mega-menu-retardo-inicial + ($prz-mega-menu-columnas-main + $i - 1) * $prz-mega-menu-escalon;
+        }
+    }
+}
+
+@keyframes prz-mega-menu-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(-1.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wp-block-navigation__responsive-container.is-menu-open {
+        #mega-menu--main > .wp-block-column,
+        #mega-menu--secondary > .wp-block-column {
+            animation: none;
+        }
+    }
+}

@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="dom-escenas">
+<path id="Vector" d="M12 2V6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#00645A"/>
+<path id="Vector_2" d="M5 13C5 9.134 8.134 6 12 6C15.866 6 19 9.134 19 13H5Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#00645A"/>
+<path id="Vector_3" d="M12 16V19M7.5 15.5L6 17.5M16.5 15.5L18 17.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#00645A"/>
+<path id="Vector_4" d="M19.5 2V5M18 3.5H21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#00645A"/>
+</g>
+</svg>

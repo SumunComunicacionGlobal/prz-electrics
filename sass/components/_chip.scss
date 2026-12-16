@@ -1,0 +1,22 @@
+// Tag (Figma: Tag, Color=Primary, Size=SM). Tamaño de 10px literal también en Figma.
+.prz-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 2px 0.5rem;
+	border-radius: var(--wp--custom--tag--radius);
+	background-color: var(--wp--custom--tag--background);
+	color: var(--wp--preset--color--foreground);
+	font-size: var(--wp--preset--font-size--caption);
+	line-height: 16px;
+	flex: none;
+	text-transform: none !important;
+
+	&::before {
+		content: '';
+		width: 4px;
+		height: 4px;
+		border-radius: 1px;
+		background-color: var(--wp--preset--color--foreground);
+	}
+}

@@ -1,0 +1,250 @@
+@use '../abstracts/mixins' as *;
+
+$border-card-radius: var(--wp--custom--card--radius);
+
+.prz-card-proyecto {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--wp--preset--spacing--20); // spacing/1,5
+
+	> * {
+		margin: 0 !important;
+	}
+
+	.prz-card-proyecto__imagen {
+		width: 100%;
+		overflow: hidden;
+		border-radius: $border-card-radius;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transition: transform 0.4s ease;
+		}
+
+		a:hover img {
+			transform: scale(1.03);
+		}
+	}
+
+	.prz-card-proyecto__meta {
+		gap: var(--wp--preset--spacing--10);
+
+		> * {
+			margin: 0;
+		}
+
+		p {
+			line-height: var(--wp--custom--line-height--normal);
+		}
+	}
+
+	.prz-card-proyecto__titulo {
+		font-weight: 500; // Heading/H4
+		line-height: var(--wp--custom--line-height--tiny);
+
+		a {
+			color: var(--wp--preset--color--foreground);
+			text-decoration: none;
+		}
+	}
+}
+
+.prz-card-mini {
+	border: 1px solid var(--wp--preset--color--neutral-20);
+    border-radius: $border-card-radius;
+	
+}
+
+.prz-card-img {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--30);
+    align-items: stretch;
+	min-height: 32.5rem; // 520px
+	margin: 0;
+	padding: var(--wp--preset--spacing--30);
+	overflow: hidden;
+    border-radius: $border-card-radius;
+
+	> * {
+		margin: 0;
+	}
+
+	// Oscurecido (equivale al fondo del Cover)
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: var(--wp--custom--card--overlay);
+		pointer-events: none;
+	}
+
+	> .prz-card-area__imagen {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+    .prz-card-area__top {
+		justify-content: space-between;
+		align-items: flex-start;
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-card-area__num {
+		font-weight: 500;
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	.prz-card-area__texto {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--10);
+
+		> * {
+			margin: 0;
+		}
+
+		h3 {
+			font-weight: 700;
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+
+		.prz-link-flecha {
+			text-align: left;
+		}
+	}
+
+	// Rejilla 2 × 2 de Industria («Qué resolvemos»): 560 de alto
+	&.prz-card-area--alta {
+		min-height: 35rem; // 560px
+
+		@media ($below-mobile) {
+			min-height: 27.5rem;
+		}
+
+		.prz-card-area__texto h3 {
+			max-width: 30rem; // 480px
+		}
+	}
+}
+
+// Card Services (patrón sincronizado dentro de los bucles de servicios).
+// Toda la card es clicable: el «Ver …» lleva .stretched-link (su ::after cubre la card),
+// así que la flecha va en el ::before.
+.wp-block-cover.prz-card-servicio {
+	align-items: stretch;
+	height: 100%;
+	min-height: 32.5rem; // 520px
+	margin: 0;
+	padding: var(--wp--preset--spacing--30);
+	overflow: hidden;
+	border-radius: $border-card-radius;
+
+	.wp-block-cover__image-background {
+		transition: transform 0.4s ease;
+	}
+
+	&:hover .wp-block-cover__image-background {
+		transform: scale(1.03);
+	}
+
+	.wp-block-cover__background {
+		opacity: 1 !important;
+		background-color: var(--wp--custom--card--overlay);
+	}
+
+	.wp-block-cover__inner-container {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--wp--preset--spacing--30);
+	}
+
+	.prz-card-area__top {
+		justify-content: space-between;
+		align-items: flex-start;
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-card-area__num {
+		font-weight: 500; // Heading/H4
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	.prz-card-area__texto {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--10);
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.wp-block-post-title {
+		max-width: 30rem; // 480px
+		font-weight: 700; // Heading/H3
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	.wp-block-post-excerpt {
+		max-width: 32.5rem; // 520px
+		color: var(--wp--preset--color--neutral-white);
+
+		p {
+			margin: 0;
+		}
+	}
+
+	.wp-block-read-more.prz-card-servicio__enlace {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem; // spacing/05
+		width: fit-content;
+		color: var(--wp--preset--color--foreground-invert);
+		font-size: var(--wp--preset--font-size--body);
+		line-height: var(--wp--custom--line-height--normal);
+		text-decoration: none;
+
+		&::before {
+			content: '';
+			order: 1;
+			flex: none;
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: url(./assets/icons/arrow-right-figma.svg) center / contain no-repeat;
+			transition: transform 0.2s ease;
+		}
+	}
+
+	&:hover .wp-block-read-more.prz-card-servicio__enlace::before {
+		transform: translateX(4px);
+	}
+
+	@media ($below-mobile) {
+		min-height: 28rem;
+	}
+}
+
+

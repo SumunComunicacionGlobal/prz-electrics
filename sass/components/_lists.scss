@@ -1,0 +1,137 @@
+ol.has-background, ul.has-background {
+    padding: 0;
+}
+
+// List-item de Figma: cuadradito Primary/30 y separador
+ul.wp-block-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	width: 100%;
+	padding: 0;
+	list-style: none;
+
+	li {
+		position: relative;
+		padding: 0 0.5rem 0.5rem calc(16px + var(--wp--preset--spacing--10));
+		line-height: var(--wp--custom--line-height--normal);
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: calc(4px + 2.67px);
+			left: 2.67px;
+			width: 10.67px;
+			height: 10.67px;
+			border-radius: 2px;
+			background-color: var(--wp--preset--color--primary-30);
+		}
+	}
+}
+
+ul.is-style-arrow-separator-list,
+ul.is-style-arrow-mini-separator-list,
+ul.is-style-check-separator-list {
+	
+    padding: 0;
+    list-style: none;
+
+    li {
+        border-bottom: 1px solid var(--wp--preset--color--neutral-30);
+		padding: var(--wp--preset--spacing--10) 0;
+
+        a {
+            text-decoration: none;
+            width: 100%;
+            transition: padding-left .2s ease-in;
+
+            &:hover {
+                cursor: pointer;
+                padding-left: var(--wp--preset--spacing--10);
+            }
+        }
+    }
+}
+
+
+ul.is-style-arrow-list,
+ul.is-style-check-list,
+ul.is-style-arrow-separator-list,
+ul.is-style-arrow-mini-separator-list,
+ul.is-style-check-separator-list {
+	list-style: none;
+	position: relative;
+	padding: 0;
+
+	li {
+		position: relative; 
+		padding: 0 0 var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+
+		img {
+			margin: 0 var(--wp--preset--spacing--10);
+		}
+	}
+
+	li:before{
+		content: url("assets/icons/arrow-list.svg");
+		position: absolute;
+		top: 6px;
+		left: 0;
+	}
+
+	a {
+		transition: padding-left 0.3s ease;
+        text-decoration: none;
+		&:hover {
+			padding-left: var(--wp--preset--spacing--10);
+			transition: padding-left 0.3s ease;
+		}
+	}
+}
+
+ul.is-style-arrow-separator-list {
+    li {
+        padding: var(--wp--preset--spacing--10) 0 var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+        &::before {
+            top: calc(var(--wp--preset--spacing--10) + 6px);
+        }
+    }
+}
+
+ul.is-style-arrow-mini-separator-list {
+
+	li:not(:first-child) {
+		padding: var(--wp--preset--spacing--10) 0 var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+	}
+
+	li:before{
+		content: url("assets/icons/arrow-list.svg");
+		top: auto;
+		left: 0;
+	}
+}
+
+ul.is-style-check-separator-list,
+ul.is-style-check-list {
+
+	li:before{
+		content: url("assets/icons/check.svg");
+		top: auto;
+		left: 0;
+	}
+}
+
+
+
+// Lista sin separadores (dentro de las tarjetas oscuras)
+ul.is-style-separator-list {
+	gap: var(--wp--preset--spacing--10);
+	padding-top: var(--wp--preset--spacing--10);
+
+	li {
+		padding-bottom: 0;
+		border-bottom: 0;
+		color: inherit;
+		border-bottom: 1px solid var(--wp--preset--color--neutral-30);
+	}
+}

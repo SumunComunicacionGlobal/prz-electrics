@@ -1,0 +1,51 @@
+// Campos de formulario según el componente «Input Text» / «Text Area» de Figma.
+// theme.json no tiene estilos para elementos de formulario sueltos (inputs de CF7, WooCommerce…).
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="month"],
+input[type="week"],
+input[type="time"],
+input[type="datetime"],
+input[type="datetime-local"],
+textarea,
+select {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 40px; // Figma: alto del input
+	padding: 0 0.5rem; // Figma: 8px
+	border: 1px solid var(--wp--preset--color--neutral-30);
+	border-radius: var(--wp--custom--form--radius-input);
+	background-color: var(--wp--preset--color--neutral-white);
+	color: var(--wp--preset--color--foreground);
+	font-family: var(--wp--preset--font-family--main);
+	font-size: var(--wp--preset--font-size--small);
+	line-height: var(--wp--custom--line-height--normal);
+
+	&::placeholder {
+		color: var(--wp--preset--color--foreground-medium);
+		opacity: 1; // Firefox
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp--preset--color--primary-30);
+		outline-offset: 1px;
+	}
+}
+
+textarea {
+	display: block;
+	height: 96px; // Figma: alto del Text Area
+	padding: 0.5rem;
+	resize: vertical;
+}
+
+input[type="checkbox"] {
+	border-radius: var(--wp--custom--form--radius-checkbox);
+}

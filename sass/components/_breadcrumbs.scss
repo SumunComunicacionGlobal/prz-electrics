@@ -1,0 +1,58 @@
+.rank-math-breadcrumb {
+
+    p {
+        font-size: var(--wp--preset--font-size--caption);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1px;
+
+        a {
+            text-decoration: none;
+        }
+    }
+}
+
+// ─── Migas (Section/Breadcrumbs) ───────────────────────────────────────
+.wp-site-blocks > .prz-migas-part {
+	margin-block-start: 0;
+}
+
+.prz-migas {
+	padding-block: var(--wp--preset--spacing--10); // spacing/1
+	background-color: var(--wp--preset--color--background);
+    margin-block-start: 0;
+
+	.rank-math-breadcrumb {
+		display: flex;
+		justify-content: flex-end;
+
+		p {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.5rem; // spacing/05
+			margin: 0;
+			color: var(--wp--preset--color--foreground-medium);
+			font-size: var(--wp--preset--font-size--caption);
+			line-height: var(--wp--custom--line-height--tiny);
+			text-transform: uppercase;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+
+			&:hover {
+				color: var(--wp--preset--color--primary);
+			}
+		}
+
+		.separator {
+			width: 12px;
+			height: 12px;
+			font-size: 0;
+			background-color: currentColor;
+			mask: url(./assets/icons/chevron-right.svg) center / contain no-repeat;
+		}
+	}
+}

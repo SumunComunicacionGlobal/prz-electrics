@@ -1,0 +1,618 @@
+@use '../abstracts/mixins' as *;
+
+// Proyectos (Figma: 11 · Proyectos y 11b · Ficha de proyecto) y piezas compartidas:
+// hero oscuro, migas, Section/Heading, secciones, Card/Project, paginación y «Tres frentes».
+// Medidas sin preset en el theme: en rem con la variable de Figma al lado.
+
+// ─── Secciones genéricas ───────────────────────────────────────────────
+
+
+.prz-seccion--listado {
+	padding-block: var(--wp--preset--spacing--30) 6rem; // 32 · spacing/6
+
+	> * + * {
+		margin-block-start: var(--wp--preset--spacing--30) !important;
+	}
+}
+
+.prz-seccion--imagen {
+	padding-block: var(--wp--preset--spacing--60) 0; // 64
+}
+
+.prz-seccion--oscura {
+	//color: var(--wp--preset--color--neutral-white);
+}
+
+
+
+
+// ─── Hero oscuro (Proyectos, ficha…) ────────────────────────────────────
+.wp-block-cover.prz-hero--oscuro {
+	min-height: 0;
+	padding-block: calc(var(--wp--preset--spacing--20) + 49.6px + 7rem) 6rem;
+
+	@media ($below-tablet) {
+		padding-block: calc(var(--wp--preset--spacing--20) + 49.6px + var(--wp--preset--spacing--60)) var(--wp--preset--spacing--60);
+	}
+
+	.prz-hero__texto {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--30);
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	// 1000px de ancho alineado al borde izquierdo del contenido (no centrado).
+	.prz-hero__texto--ancho {
+		max-width: 62.5rem; // 1000px
+		margin-inline-start: max(0px, calc((100% - var(--wp--style--global--content-size)) / 2)) !important;
+		margin-inline-end: auto !important;
+	}
+
+	.prz-hero__ctas {
+		gap: var(--wp--preset--spacing--30);
+	}
+}
+
+.wp-block-cover.prz-hero--ficha {
+	.prz-hero__contenido.wp-block-columns {
+		gap: var(--wp--preset--spacing--60);
+		justify-content: space-between;
+		margin: 0;
+	}
+
+	.prz-hero__titulo {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--30);
+		max-width: 53.75rem; // 860px
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-hero__resumen {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--30);
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-hero__datos {
+		gap: var(--wp--preset--spacing--10);
+
+		> * {
+			margin: 0;
+		}
+
+		.prz-tag:empty {
+			display: none;
+		}
+	}
+}
+
+// Términos como Tag (post-terms)
+.prz-terminos-tag {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		height: 16px;
+		padding: 2px 0.5rem;
+		border-radius: var(--wp--custom--tag--radius);
+		background-color: var(--wp--custom--tag--background);
+		color: var(--wp--preset--color--foreground);
+		font-size: 10px; // Tag SM (literal en Figma)
+		line-height: 16px;
+		text-decoration: none;
+
+		&::before {
+			content: '';
+			width: 4px;
+			height: 4px;
+			border-radius: 1px;
+			background-color: var(--wp--preset--color--foreground);
+		}
+	}
+
+	.wp-block-post-terms__separator {
+		display: none;
+	}
+
+	&.prz-terminos-tag--md a {
+		height: 24px;
+		font-size: var(--wp--preset--font-size--caption);
+	}
+}
+
+
+// ─── Barra de filtros ──────────────────────────────────────────────────
+.prz-filtros {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--10);
+	padding: var(--wp--preset--spacing--30);
+	border-radius: var(--wp--custom--card--radius);
+	background-color: var(--wp--preset--color--neutral-white);
+
+	.prz-filtros__titulo {
+		display: flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--10);
+
+		p {
+			margin: 0;
+			color: var(--wp--preset--color--foreground);
+			font-size: var(--wp--preset--font-size--heading-6);
+			font-weight: 700;
+			line-height: var(--wp--custom--line-height--headings);
+		}
+	}
+
+	.prz-filtros__icono {
+		display: block;
+		flex: none;
+		width: 56px;
+		height: 56px;
+		border-radius: var(--wp--custom--border-radius--rounded);
+		background: var(--wp--preset--color--primary-10) url(./assets/icons/menu.svg) center / 28px no-repeat;
+	}
+
+	.prz-filtros__lista {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--wp--preset--spacing--10);
+	}
+}
+
+// Button/Outline y Button/Solid MD con el color de botón (Primary/80)
+.prz-filtro {
+	display: inline-flex;
+	align-items: center;
+	padding: calc(0.5rem - 1px) calc(var(--wp--preset--spacing--20) - 1px);
+	border: 1px solid var(--wp--custom--button--background);
+	border-radius: var(--wp--custom--button--radius);
+	color: var(--wp--custom--button--background);
+	font-size: var(--wp--preset--font-size--body);
+	line-height: 24px;
+	text-decoration: none;
+
+	&:hover,
+	&.is-active {
+		background-color: var(--wp--custom--button--background);
+		color: var(--wp--custom--button--text);
+	}
+}
+
+// ─── Card/Project ──────────────────────────────────────────────────────
+.prz-rejilla-proyectos.wp-block-post-template {
+	gap: 4rem var(--wp--preset--spacing--30); // filas 64 · columnas 32
+
+	@media ($below-tablet) {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	@media ($below-mobile) {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+
+
+// Button/Link en color de enlace (en párrafos, la flecha la pone el enlace: .prz-link-flecha a)
+a.prz-link-flecha--primario,
+.wp-block-read-more.prz-link-flecha--primario {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--wp--custom--color--link);
+	font-size: var(--wp--preset--font-size--body);
+	line-height: var(--wp--custom--line-height--normal);
+	text-align: left;
+	text-decoration: none;
+
+	&::after {
+		content: '';
+		flex: none;
+		width: 24px;
+		height: 24px;
+		background-color: currentColor;
+		mask: url(./assets/icons/arrow-right-figma.svg) center / contain no-repeat;
+		transition: transform 0.2s ease;
+	}
+
+	&:hover {
+		color: var(--wp--custom--color--link-hover);
+
+		&::after {
+			transform: translateX(4px);
+		}
+	}
+}
+
+// ─── Paginación ────────────────────────────────────────────────────────
+.prz-paginacion.wp-block-query-pagination {
+	gap: var(--wp--preset--spacing--30);
+	margin-block-start: var(--wp--preset--spacing--30) !important;
+
+	.wp-block-query-pagination-previous,
+	.wp-block-query-pagination-next {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		margin: 0;
+		border-radius: var(--wp--custom--button--radius);
+		background-color: var(--wp--custom--button--background);
+		font-size: 0;
+
+		&::after {
+			content: '';
+			width: 24px;
+			height: 24px;
+			background-color: var(--wp--preset--color--primary-10);
+			mask: url(./assets/icons/arrow-right-figma.svg) center / contain no-repeat;
+		}
+	}
+
+	.wp-block-query-pagination-previous::after {
+		mask-image: url(./assets/icons/arrow-left-figma.svg);
+	}
+
+	.wp-block-query-pagination-numbers {
+		display: inline-flex;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0.25rem;
+		border-radius: var(--wp--custom--button--radius);
+		background-color: var(--wp--preset--color--primary-10);
+
+		.page-numbers {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 40px;
+			height: 32px;
+			margin: 0;
+			border-radius: var(--wp--custom--border-radius--025);
+			color: var(--wp--preset--color--foreground);
+			font-size: var(--wp--preset--font-size--big);
+			font-weight: 700;
+			line-height: var(--wp--custom--line-height--headings);
+			text-decoration: none;
+
+			&.current {
+				background-color: var(--wp--preset--color--neutral-white);
+			}
+		}
+	}
+}
+
+// ─── Ficha de proyecto ─────────────────────────────────────────────────
+.prz-imagen-principal {
+	overflow: hidden;
+	border-radius: var(--wp--custom--card--radius);
+
+	img {
+		object-fit: cover;
+	}
+
+	@media ($below-tablet) {
+		height: auto !important;
+		aspect-ratio: 2 / 1;
+	}
+}
+
+.prz-ficha.wp-block-columns {
+	align-items: flex-start !important;
+	gap: 6rem; // spacing/6
+	margin: 0;
+
+	@media ($below-tablet) {
+		gap: var(--wp--preset--spacing--60);
+	}
+}
+
+.prz-ficha__tecnica {
+	position: sticky;
+	top: var(--wp--preset--spacing--30);
+
+	@media ($below-mobile) {
+		position: static;
+	}
+}
+
+// Contenido del proyecto: bloques «01 / 02 / 03» con antetítulo, H3, entradilla y lista
+.prz-contenido-proyecto {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--60); // spacing/4 = 64px
+
+	> * {
+		margin: 0 !important;
+	}
+
+	.prz-bloque {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--20);
+
+		> * {
+			margin: 0;
+		}
+
+		h3 {
+			font-weight: 700; // Heading/H3
+		}
+	}
+}
+
+
+
+.prz-ficha-tecnica {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10);
+	padding: 3rem; // spacing/3 = 48px
+	border-radius: var(--wp--custom--card--radius);
+
+	> * {
+		margin: 0 !important;
+	}
+
+	.prz-ficha-tecnica__titulo {
+		font-weight: 500;
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	.prz-dato {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--20);
+		border-bottom: 1px solid var(--wp--preset--color--primary-80);
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-dato__etiqueta {
+		color: var(--wp--preset--color--neutral-40);
+		font-size: var(--wp--preset--font-size--caption);
+		line-height: var(--wp--custom--line-height--tiny);
+		text-transform: uppercase;
+	}
+
+	.prz-dato__valor {
+		color: var(--wp--preset--color--neutral-white);
+		font-size: var(--wp--preset--font-size--heading-5);
+		font-weight: 500;
+		line-height: var(--wp--custom--line-height--headings);
+	}
+
+	.prz-dato:has(.prz-dato__valor:empty) {
+		display: none;
+	}
+
+	.prz-ficha-tecnica__ctas {
+		padding-block-start: var(--wp--preset--spacing--20);
+	}
+
+	@media ($below-mobile) {
+		padding: var(--wp--preset--spacing--20);
+	}
+}
+
+// Galería «Así quedó la instalación» (shortcode [prz_galeria_proyecto])
+.prz-seccion--galeria {
+	padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
+	background-color: var(--wp--preset--color--neutral-white);
+
+	.prz-galeria__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--60);
+		max-width: var(--wp--style--global--content-size);
+		margin-inline: auto;
+	}
+
+	.prz-galeria__encabezado {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--20);
+
+		> * {
+			margin: 0;
+		}
+
+		h2 {
+			font-weight: 700;
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+	}
+
+	.prz-galeria__imagenes {
+		display: grid;
+		grid-template-columns: 780fr 540fr; // proporción de Figma
+		gap: var(--wp--preset--spacing--30);
+		height: 32.5rem; // 520px
+
+		@media ($below-tablet) {
+			grid-template-columns: 1fr;
+			height: auto;
+		}
+	}
+
+	.prz-galeria__columna {
+		display: grid;
+		grid-template-rows: repeat(2, minmax(0, 1fr));
+		min-height: 0;
+		gap: var(--wp--preset--spacing--30);
+	}
+
+	.prz-galeria__principal,
+	.prz-galeria__item {
+		min-height: 0;
+		overflow: hidden;
+		border-radius: var(--wp--custom--card--radius);
+	}
+
+	.prz-galeria__img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+
+		@media ($below-tablet) {
+			aspect-ratio: 3 / 2;
+		}
+	}
+}
+
+.wp-block-cover.prz-card-imagen {
+	align-items: stretch;
+	padding: var(--wp--preset--spacing--30);
+	overflow: hidden;
+	border-radius: var(--wp--custom--card--radius);
+
+	.wp-block-cover__inner-container {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--wp--preset--spacing--30);
+	}
+
+	.prz-card-imagen__top > * {
+		margin: 0;
+	}
+
+	.prz-card-imagen__num {
+		font-weight: 500;
+		line-height: var(--wp--custom--line-height--tiny);
+	}
+
+	.prz-card-imagen__bottom {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--10);
+		padding-inline-end: calc(56px + var(--wp--preset--spacing--10));
+
+		> * {
+			margin: 0;
+		}
+
+		h3 {
+			max-width: 30rem;
+			font-weight: 700;
+			line-height: var(--wp--custom--line-height--tiny);
+
+			a {
+				color: inherit;
+				text-decoration: none;
+
+				// Toda la tarjeta es el enlace
+				&::after {
+					content: '';
+					position: absolute;
+					inset: -100vh -100vw;
+				}
+			}
+		}
+
+		// Button/Icon blanco con flecha
+		&::after {
+			content: '';
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			width: 56px;
+			height: 56px;
+			border-radius: var(--wp--custom--button--radius);
+			background: var(--wp--preset--color--neutral-white);
+		}
+
+		&::before {
+			content: '';
+			position: absolute;
+			z-index: 1;
+			right: 8px;
+			bottom: 8px;
+			width: 40px;
+			height: 40px;
+			background-color: var(--wp--preset--color--primary);
+			mask: url(./assets/icons/arrow-right-figma.svg) center / contain no-repeat;
+		}
+	}
+}
+
+// Banda puente a vivienda
+.prz-puente.wp-block-group {
+	position: relative;
+	gap: var(--wp--preset--spacing--30);
+	padding: 3rem; // spacing/3
+	border-radius: var(--wp--custom--card--radius);
+
+	> * {
+		margin: 0;
+	}
+
+	.prz-puente__imagen {
+		position: absolute;
+		top: 0;
+		left: -67px;
+		width: 427px;
+		margin: 0;
+		pointer-events: none;
+
+		img {
+			width: 100%;
+			height: auto;
+		}
+	}
+
+	.prz-puente__texto {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--10);
+		max-width: 46.25rem; // 740px
+
+		> * {
+			margin: 0;
+		}
+
+		h3 {
+			font-weight: 700;
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+	}
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+		padding-block-start: 16rem;
+
+		.prz-puente__imagen {
+			left: 50%;
+			transform: translateX(-50%);
+			top: -2rem;
+		}
+	}
+}

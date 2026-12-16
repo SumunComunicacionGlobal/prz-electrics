@@ -1,0 +1,224 @@
+@use '../abstracts/mixins' as *;
+
+main {
+    animation: bodyAnimation ease-in-out 1s;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+}
+ 
+@keyframes bodyAnimation {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+     }
+}
+
+@keyframes move-up-block {
+	0% {
+		transform: translateY(-5rem);
+	}
+
+	100% {
+		transform: translateY(3rem);	
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+  
+        .move-up-block {
+            animation: move-up-block ease-in-out both;
+            animation-timeline: view();
+            transform-origin: center; /* Ajusta el punto de origen según tus necesidades */
+            z-index: 1;
+        }
+
+        p.scroll--reveal-text {
+            animation: text steps(var(--n, 100)) both;
+            animation-timeline: view();
+            animation-range: entry 100% cover 80%;
+        
+            span {
+                color: transparent;
+                background: 
+                /* highlight text */
+                linear-gradient(90deg, var(--wp--preset--color--background) 0 0) 
+                    0/ calc(var(--k)*1ch) no-repeat text
+                /* faded text */
+                var(--wp--preset--color--primary);
+            }
+        }
+    }
+}
+
+.safe-svg-cover svg {
+    fill: none;
+}
+
+
+// Hero 
+.home .prz-hero__panel-col {
+	max-width: 30.5rem !important;
+}
+
+// Fondo de vídeo de retícula (Figma: «Fondo vídeo retícula»): Primary/100 y el vídeo
+// assets/videos/bg-lines-animated.mp4 encima al 60 % en modo multiplicar.
+.wp-block-cover.prz-fondo-reticula {
+	background-color: var(--wp--preset--color--primary-100);
+
+	.wp-block-cover__video-background {
+		opacity: 0.6;
+		mix-blend-mode: multiply;
+	}
+}
+
+
+// ─── Inicio · Servicios: lista fija + tarjetas apiladas ────────────────
+.prz-servicios-home.wp-block-columns {
+	gap: 7rem; // margin-large
+	align-items: flex-start !important;
+	margin: 0;
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+		gap: var(--wp--preset--spacing--60);
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+// Showroom: imagen con capa negra, contenido centrado
+.wp-block-cover.prz-showroom {
+	margin-block: 0;
+	padding-block: 7rem;
+
+	.wp-block-cover__background.has-background-dim-60 {
+		opacity: 0.62;
+	}
+
+	.prz-showroom__titulo {
+		max-width: 62.5rem; // 1000px
+	}
+
+	.prz-showroom__texto {
+		max-width: 45rem; // 720px
+	}
+}
+
+// ─── Equipo y oficina técnica ──────────────────────────────────────────
+.prz-equipo-oficina.wp-block-columns {
+	gap: 7rem; // margin-large
+
+	@media ($below-tablet) {
+		gap: var(--wp--preset--spacing--60);
+	}
+}
+
+// ─── Inicio · Testimonios (scroll infinito) ────────────────────────────
+.prz-seccion--testimonios.wp-block-group {
+	overflow-x: clip;
+
+	.prz-testimonios__encabezado {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--wp--preset--spacing--20);
+		margin-block-end: var(--wp--preset--spacing--60) !important;
+		text-align: center;
+
+		> * {
+			margin: 0;
+		}
+
+		h2 {
+			line-height: var(--wp--custom--line-height--tiny);
+		}
+	}
+
+	> .wp-block-buttons {
+		justify-content: center;
+		margin-block-start: var(--wp--preset--spacing--60) !important;
+	}
+}
+
+.prz-testimonios.wp-block-group.infinite-scroll {
+	--marquee-duration: 60s;
+	--marquee-gap: var(--wp--preset--spacing--30);
+	display: flex;
+	flex-wrap: nowrap;
+	gap: var(--marquee-gap);
+	width: 100vw;
+	max-width: 100vw !important;
+	margin-inline: calc(50% - 50vw) !important;
+
+	> .wp-block-group {
+		display: flex;
+		flex-wrap: nowrap;
+		gap: var(--marquee-gap);
+	}
+}
+
+.prz-testimonio.wp-block-group {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 3rem;
+	width: 26.8rem; // 429px
+	min-height: 23.8rem; // 381px
+	margin: 0;
+	padding: var(--wp--preset--spacing--30);
+	border-radius: var(--wp--custom--card--radius);
+	white-space: normal;
+
+	.prz-testimonio__estrellas {
+		justify-content: space-between;
+
+		> * {
+			margin: 0;
+		}
+
+		.prz-testimonio__fuente {
+			line-height: var(--wp--custom--line-height--tiny);
+			text-transform: uppercase;
+		}
+	}
+
+	.prz-testimonio__texto {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--20);
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.prz-testimonio__cita {
+		font-weight: 300;
+		line-height: var(--wp--custom--line-height--headings);
+	}
+
+	.prz-testimonio__autor {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+
+		> * {
+			margin: 0;
+		}
+
+		.prz-testimonio__nombre {
+			font-weight: 700;
+			line-height: var(--wp--custom--line-height--headings);
+		}
+	}
+
+	@media ($below-mobile) {
+		width: 80vw;
+	}
+}

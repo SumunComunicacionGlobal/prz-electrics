@@ -1,0 +1,343 @@
+@use '../abstracts/mixins' as *;
+
+// El footer va pegado al contenido: sin el margen de blockGap que WordPress pone entre <main> y <footer>.
+.wp-site-blocks > footer.wp-block-template-part {
+	margin-block-start: 0;
+}
+
+// Footer Colophon (Figma: Parts/Footer Colophon). Es un bloque Cover: Primary/100 de base y encima
+// el vídeo de retícula (assets/videos/footer-bg-prz.mp4) a opacidad completa, como en Figma.
+// Los espaciados que no existen como preset del theme van en rem con su variable de Figma al lado.
+.wp-block-cover.prz-footer {
+	align-items: stretch;
+	min-height: 0;
+	margin-block-start: 0;
+	padding: 7rem 0 3rem; // margin-large (112) · spacing/3 (48); el lateral lo pone el inner-container (has-global-padding)
+	background-color: var(--wp--preset--color--primary-100); // mientras carga el vídeo
+	color: var(--wp--preset--color--neutral-40);
+
+	&.prz-footer--pie {
+		padding-block-start: var(--wp--preset--spacing--80);
+	}
+
+	@media ($below-tablet) {
+		padding-block: var(--wp--preset--spacing--80) var(--wp--preset--spacing--30);
+	}
+
+	.wp-block-cover__inner-container {
+		display: flex;
+		flex-direction: column;
+		gap: 6rem; // spacing/6 = 96px
+		color: inherit;
+
+		// Con flex y márgenes automáticos (layout «constrained») los hijos no se estiran solos.
+		> * {
+			width: 100%;
+			margin-block: 0 !important;
+		}
+
+		@media ($below-tablet) {
+			gap: var(--wp--preset--spacing--60);
+		}
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--wp--preset--color--primary-30);
+		}
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.prz-footer__separador.wp-block-separator:not(.is-style-dots) {
+	width: 100%;
+	height: 1px;
+	margin: 0;
+	border: 0;
+	opacity: 1;
+}
+
+// CTA final
+.prz-colophon__cta.wp-block-columns {
+	gap: 7rem; // margin-large
+	margin: 0;
+
+	@media ($below-tablet) {
+		gap: var(--wp--preset--spacing--40);
+	}
+}
+
+.prz-colophon__texto {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30); // spacing/2
+	max-width: 34rem; // 544px en Figma
+
+	> * {
+		margin: 0;
+	}
+}
+
+.prz-eyebrow {
+	gap: 0.5rem; // spacing/05
+
+	&::before {
+		content: '';
+		flex: none;
+		width: 8px;
+		height: 8px;
+		border-radius: 2px;
+		background-color: var(--wp--preset--color--primary-30);
+	}
+
+	p {
+		margin: 0;
+		line-height: var(--wp--custom--line-height--tiny);
+		text-transform: uppercase;
+	}
+}
+
+.prz-colophon__ctas {
+	gap: var(--wp--preset--spacing--30); // gap = 32px
+}
+
+.prz-colophon__contacto {
+	font-weight: 500; // Heading/H4
+	line-height: var(--wp--custom--line-height--tiny);
+	white-space: pre-wrap;
+}
+
+// Tarjeta del formulario
+.prz-colophon__form.wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--20); // spacing/1,5
+	padding: 3rem; // spacing-medium = 48px
+	border-radius: var(--wp--custom--card--radius);
+	background-color: var(--wp--preset--color--primary-80);
+
+	> * {
+		margin: 0;
+	}
+
+	@media ($below-mobile) {
+		padding: var(--wp--preset--spacing--20);
+	}
+}
+
+.prz-colophon__form-title {
+	font-weight: 500;
+	line-height: var(--wp--custom--line-height--tiny);
+}
+
+// Formulario CF7
+.wpcf7 .prz-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--20); // spacing/1,5
+	color: var(--wp--preset--color--foreground-invert);
+
+	p {
+		margin: 0;
+	}
+
+	label {
+		display: flex;
+		flex-direction: column;
+		gap: 4px; // Figma: separación label/campo
+		font-size: var(--wp--preset--font-size--small);
+		line-height: var(--wp--custom--line-height--normal);
+	}
+
+	.wpcf7-form-control-wrap {
+		display: block;
+	}
+
+	// Tipo de cliente: radios con aspecto de botón (Button/Solid y Button/Outline SM)
+	.prz-form__tipo .wpcf7-radio {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem; // spacing/05
+
+		.wpcf7-list-item {
+			margin: 0;
+		}
+
+		label {
+			display: block;
+			cursor: pointer;
+		}
+
+		input {
+			position: absolute;
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		.wpcf7-list-item-label {
+			display: block;
+			padding: 0.5rem var(--wp--preset--spacing--10); // spacing/05 · spacing/1
+			border: 1px solid var(--wp--preset--color--foreground-invert);
+			border-radius: var(--wp--custom--button--radius);
+			color: var(--wp--preset--color--foreground-invert);
+			font-size: var(--wp--preset--font-size--small);
+			line-height: 16px; // Button/SM
+		}
+
+		input:checked + .wpcf7-list-item-label {
+			border-color: var(--wp--preset--color--primary-30);
+			background-color: var(--wp--preset--color--primary-30);
+			color: var(--wp--preset--color--foreground);
+		}
+
+		input:focus-visible + .wpcf7-list-item-label {
+			outline: 2px solid var(--wp--preset--color--primary-10);
+			outline-offset: 2px;
+		}
+	}
+
+	// Enviar: Button/Solid-Icon, Primary/10 a todo el ancho con flecha
+	.prz-form__enviar {
+		position: relative;
+		display: block;
+
+		&::after {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: calc(50% + 3.25rem); // texto centrado + 8px (spacing/05)
+			width: 24px;
+			height: 24px;
+			transform: translateY(-50%);
+			background-color: var(--wp--preset--color--foreground);
+			mask: url(./assets/icons/arrow-right-figma.svg) center / contain no-repeat;
+			pointer-events: none;
+		}
+	}
+
+	input[type="submit"] {
+		width: 100%;
+		margin: 0;
+		padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20) var(--wp--preset--spacing--10) var(--wp--preset--spacing--30); // 16 · 24 · 16 · 32
+		padding-right: calc(var(--wp--preset--spacing--20) + 32px);
+		border: 0;
+		border-radius: var(--wp--custom--button--radius);
+		background-color: var(--wp--preset--color--primary-10);
+		color: var(--wp--preset--color--foreground);
+		font-family: var(--wp--preset--font-family--main);
+		font-size: var(--wp--preset--font-size--body);
+		font-weight: 400;
+		line-height: 24px;
+		cursor: pointer;
+
+		&::after {
+			content: none;
+		}
+	}
+
+	.wpcf7-spinner {
+		position: absolute;
+		margin: 0;
+	}
+
+	.wpcf7-not-valid-tip {
+		margin-top: 4px;
+		color: var(--wp--preset--color--feedback-warning);
+		font-size: var(--wp--preset--font-size--caption);
+	}
+}
+
+.wpcf7 form .wpcf7-response-output {
+	margin: var(--wp--preset--spacing--10) 0 0;
+	padding: 0.5rem var(--wp--preset--spacing--10);
+	border-radius: var(--wp--custom--form--radius-input);
+	color: var(--wp--preset--color--foreground-invert);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+// Pie
+.prz-footer__pie.wp-block-columns {
+	gap: 6rem; // spacing/6
+	margin: 0;
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+		gap: var(--wp--preset--spacing--40);
+
+		> .wp-block-column {
+			flex-basis: calc(50% - var(--wp--preset--spacing--40)) !important;
+		}
+	}
+
+	@media ($below-mobile) {
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+}
+
+.prz-footer__marca {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30); // gap = 32px
+
+	> * {
+		margin: 0;
+	}
+
+	.has-small-font-size {
+		line-height: var(--wp--custom--line-height--normal);
+	}
+}
+
+.prz-footer__col {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10); // spacing/1
+
+	> * {
+		margin: 0;
+	}
+
+	.has-small-font-size {
+		color: var(--wp--preset--color--neutral-40);
+		line-height: var(--wp--custom--line-height--normal);
+	}
+}
+
+.prz-footer__col-title {
+	font-weight: 700; // Heading/H6
+	line-height: var(--wp--custom--line-height--headings);
+}
+
+// Barra inferior
+.prz-footer__barra {
+	gap: var(--wp--preset--spacing--10);
+
+	p {
+		line-height: var(--wp--custom--line-height--tiny);
+		text-transform: uppercase;
+		white-space: pre-wrap;
+	}
+}
+
+.prz-footer__redes {
+	gap: var(--wp--preset--spacing--10); // spacing/1
+}
+
+// Sin diseño móvil en Figma: al partirse en varias líneas, el interlineado 1 se monta.
+@media ($below-mobile) {
+	.prz-footer__barra p {
+		line-height: var(--wp--custom--line-height--normal);
+	}
+
+	.prz-footer__redes.wp-block-group {
+		flex-wrap: wrap;
+	}
+}

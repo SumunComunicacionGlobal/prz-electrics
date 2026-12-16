@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Big",
+	"slug": "big",
+	"blockTypes": [
+		"core/paragraph"
+	],
+	"styles": {
+		"typography": {
+			"fontSize": "var(--wp--preset--font-size--big)",
+			"fontWeight": "500",
+			"lineHeight": "var(--wp--custom--line-height--headings)"
+		}
+	}
+}

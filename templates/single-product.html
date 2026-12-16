@@ -1,0 +1,93 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"metadata":{"name":"Cabecera"},"align":"full","className":"prz-cabecera-oscura","backgroundColor":"primary-100","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull prz-cabecera-oscura has-primary-100-background-color has-background"></div>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"breadcrumbs","tagName":"nav","className":"prz-migas-part"} /-->
+
+<!-- wp:group {"tagName":"main","metadata":{"name":"Contenido"},"className":"prz-main","layout":{"type":"default"}} -->
+<main class="wp-block-group prz-main"><!-- wp:woocommerce/store-notices /-->
+
+<!-- wp:group {"metadata":{"name":"Producto"},"align":"full","className":"prz-seccion prz-seccion--producto","backgroundColor":"background","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull prz-seccion prz-seccion--producto has-background-background-color has-background"><!-- wp:columns {"className":"prz-producto"} -->
+<div class="wp-block-columns prz-producto"><!-- wp:column {"width":"680px","className":"prz-producto__galeria"} -->
+<div class="wp-block-column prz-producto__galeria" style="flex-basis:680px"><!-- wp:woocommerce/product-image-gallery /--></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"className":"prz-producto__resumen"} -->
+<div class="wp-block-column prz-producto__resumen"><!-- wp:group {"metadata":{"name":"Título y precio"},"className":"prz-producto__titulo","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-producto__titulo"><!-- wp:post-terms {"term":"product_cat","separator":", ","textColor":"foreground-medium","fontSize":"small"} /-->
+
+<!-- wp:post-title {"level":1,"className":"prz-producto__nombre","fontSize":"heading-1"} /-->
+
+<!-- wp:woocommerce/product-price {"isDescendentOfSingleProductTemplate":true,"className":"prz-producto__precio"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-excerpt {"className":"is-style-big prz-producto__extracto","textColor":"foreground-medium"} /-->
+
+<!-- wp:woocommerce/product-stock-indicator {"className":"prz-producto__stock"} /-->
+
+<!-- wp:woocommerce/add-to-cart-form {"className":"prz-producto__carrito"} /-->
+
+<!-- wp:paragraph {"className":"prz-link-flecha prz-link-flecha--primario"} -->
+<p class="prz-link-flecha prz-link-flecha--primario"><a href="/contacto/">¿Dudas? Pregunta por esta pieza</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"prz-lista"} -->
+<ul class="wp-block-list prz-lista"><!-- wp:list-item -->
+<li>Producto original con garantía del fabricante</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Soporte técnico de un Partner Gold en La Rioja</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Devolución en 14 días si no está instalado</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:group {"metadata":{"name":"Meta del producto"},"className":"prz-producto__meta","fontSize":"small","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-producto__meta has-small-font-size"><!-- wp:woocommerce/product-sku {"prefix":"SKU: ","isDescendentOfSingleProductTemplate":true} /-->
+
+<!-- wp:post-terms {"term":"product_cat","prefix":"Categoría: ","separator":", "} /-->
+
+<!-- wp:post-terms {"term":"product_tag","prefix":"Etiquetas: ","separator":", "} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"metadata":{"name":"Pestañas de producto"},"align":"full","className":"prz-seccion prz-seccion--pestanas","backgroundColor":"neutral-white","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull prz-seccion prz-seccion--pestanas has-neutral-white-background-color has-background"><!-- wp:woocommerce/product-details {"className":"prz-pestanas"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"metadata":{"name":"Productos relacionados"},"align":"full","className":"prz-seccion prz-seccion--relacionados","backgroundColor":"background","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull prz-seccion prz-seccion--relacionados has-background-background-color has-background"><!-- wp:group {"metadata":{"name":"Encabezado"},"className":"prz-seccion__encabezado","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group prz-seccion__encabezado"><!-- wp:heading -->
+<h2 class="wp-block-heading">Productos relacionados</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline prz-btn--md"} -->
+<div class="wp-block-button is-style-outline prz-btn--md"><a class="wp-block-button__link wp-element-button" href="/tienda/">Ver toda la tienda</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:woocommerce/product-collection {"queryId":22,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":[],"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"collection":"woocommerce/product-collection/related","hideControls":["inherit"],"className":"prz-listado-productos"} -->
+<div class="wp-block-woocommerce-product-collection prz-listado-productos"><!-- wp:woocommerce/product-template {"className":"prz-rejilla-productos"} -->
+<!-- wp:pattern {"slug":"prz-electrics/hidden-card-producto"} /-->
+<!-- /wp:woocommerce/product-template -->
+
+<!-- wp:woocommerce/product-collection-no-results -->
+<!-- wp:paragraph {"textColor":"foreground-medium"} -->
+<p class="has-foreground-medium-color has-text-color">Pronto añadiremos más productos de esta familia.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:woocommerce/product-collection-no-results --></div>
+<!-- /wp:woocommerce/product-collection --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer-pie","tagName":"footer"} /-->

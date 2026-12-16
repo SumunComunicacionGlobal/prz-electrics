@@ -1,0 +1,84 @@
+/*!
+Theme Name: PRZ Electrics
+Theme URI: https://sumun.net
+Author: Sumun
+Author URI: https://sumun.net
+Description: PRZ Electrics Full Site Editing Theme
+Version: 1.0.0
+Tested up to: 8.5
+Requires PHP: 8.2
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: prz-electrics
+Tags: full site editing, sass, 
+
+This theme, like WordPress, is licensed under the GPL.
+Use it to make something cool, have fun, and share what you've learned.
+
+*/
+
+/*--------------------------------------------------------------
+# Normalize
+--------------------------------------------------------------*/
+@use "vendor/normalize";
+
+
+/*--------------------------------------------------------------
+# Abstracts
+--------------------------------------------------------------*/
+@use "abstracts/mixins";
+
+
+/*--------------------------------------------------------------
+# Base
+--------------------------------------------------------------*/
+@use "base/typography";
+@use "base/spacer";
+@use "base/layout";
+@use "base/fields";
+@use "base/forms";
+@use "base/utilities";
+
+/*--------------------------------------------------------------
+# Components
+--------------------------------------------------------------*/
+@use "components/buttons";
+@use "components/breadcrumbs";
+@use "components/cards";
+@use "components/carrusel";
+@use "components/columns";
+//@use "components/carousel";
+@use "components/chip";
+@use "components/cover";
+@use "components/details";
+@use "components/faqs";
+@use "components/eyebrow";
+@use "components/group";
+@use "components/lists";
+@use "components/marquee";
+@use "components/media-text";
+@use "components/media";
+@use "components/nav";
+@use "components/pagination";
+@use "components/query";
+@use "components/quote";
+@use "components/search";
+@use "components/timeline";
+
+
+/*--------------------------------------------------------------
+# Patterns & Pages
+--------------------------------------------------------------*/
+@use "patterns/header";
+@use "patterns/hero";
+@use "patterns/homepage";
+@use "patterns/blog";
+
+@use "patterns/proyectos";
+@use "patterns/servicios";
+@use "patterns/empresa";
+@use "patterns/industria";
+
+@use "patterns/hubs";
+@use "patterns/tienda";
+@use "patterns/footer";

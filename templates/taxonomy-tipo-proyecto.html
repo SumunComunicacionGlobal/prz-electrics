@@ -1,0 +1,61 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:cover {"url":"/wp-content/themes/prz-electrics/assets/videos/bg-lines-animated.mp4","dimRatio":0,"overlayColor":"primary-100","isUserOverlayColor":true,"backgroundType":"video","isDark":true,"metadata":{"name":"Hero proyectos"},"align":"full","className":"prz-hero prz-hero--oscuro prz-fondo-reticula","layout":{"type":"constrained"},"anchor":"hero"} -->
+<div id="hero" class="wp-block-cover alignfull is-dark prz-hero prz-hero--oscuro prz-fondo-reticula"><video class="wp-block-cover__video-background intrinsic-ignore" autoplay muted loop playsinline src="/wp-content/themes/prz-electrics/assets/videos/bg-lines-animated.mp4" data-object-fit="cover"></video><span aria-hidden="true" class="wp-block-cover__background has-primary-100-background-color has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"className":"prz-hero__texto prz-hero__texto--ancho","layout":{"type":"default"}} -->
+<div class="wp-block-group prz-hero__texto prz-hero__texto--ancho"><!-- wp:query-title {"type":"archive","showPrefix":false,"level":1,"className":"prz-tag prz-tag--md"} /-->
+
+<!-- wp:paragraph {"className":"is-style-display prz-hero__titular","textColor":"neutral-white"} -->
+<p class="is-style-display prz-hero__titular has-neutral-white-color has-text-color">Trabajos que hablan por nosotros</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-big","textColor":"neutral-30"} -->
+<p class="is-style-big has-neutral-30-color has-text-color">Instalaciones que hemos ejecutado con nuestro equipo: qué pedía el cliente, qué hicimos y cómo quedó. Filtra por tipo de trabajo y busca uno parecido al tuyo.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"className":"prz-hero__ctas"} -->
+<div class="wp-block-buttons prz-hero__ctas"><!-- wp:button {"backgroundColor":"neutral-white","textColor":"primary"} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-primary-color has-neutral-white-background-color has-text-color has-background wp-element-button" href="/contacto/">Solicitar presupuesto</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"textColor":"foreground-invert","className":"is-style-outline prz-btn--white","style":{"border":{"color":"var:preset|color|neutral-white"}}} -->
+<div class="wp-block-button is-style-outline prz-btn--white"><a class="wp-block-button__link has-foreground-invert-color has-text-color has-border-color wp-element-button" href="/domotica/#showroom" style="border-color:var(--wp--preset--color--neutral-white)">Pedir visita al showroom</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:template-part {"slug":"breadcrumbs","tagName":"nav","className":"prz-migas-part"} /-->
+
+<!-- wp:group {"tagName":"main","metadata":{"name":"Contenido"},"className":"prz-main","layout":{"type":"default"}} -->
+<main class="wp-block-group prz-main"><!-- wp:pattern {"slug":"prz-electrics/hidden-section-heading-proyectos"} /-->
+
+<!-- wp:group {"metadata":{"name":"Listado de proyectos"},"align":"full","className":"prz-seccion prz-seccion--listado","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull prz-seccion prz-seccion--listado"><!-- wp:shortcode -->
+[prz_filtros_proyectos]
+<!-- /wp:shortcode -->
+
+<!-- wp:query {"queryId":11,"query":{"perPage":12,"pages":0,"offset":0,"postType":"proyecto","order":"desc","orderBy":"date","inherit":true},"className":"prz-listado-proyectos","layout":{"type":"default"}} -->
+<div class="wp-block-query prz-listado-proyectos"><!-- wp:post-template {"className":"prz-rejilla-proyectos","layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:pattern {"slug":"prz-electrics/hidden-card-proyecto"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"none","className":"prz-paginacion","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":" "} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":" "} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"textColor":"foreground-medium"} -->
+<p class="has-foreground-medium-color has-text-color">Todavía no hay proyectos de este tipo.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"prz-electrics/tres-frentes"} /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
