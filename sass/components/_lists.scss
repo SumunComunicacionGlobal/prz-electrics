@@ -3,7 +3,8 @@ ol.has-background, ul.has-background {
 }
 
 // List-item de Figma: cuadradito Primary/30 y separador
-ul.wp-block-list {
+ul.wp-block-list,
+.wc-block-components-product-summary ul {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
