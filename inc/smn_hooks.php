@@ -155,3 +155,19 @@ function cmplz_show_banner_on_click() {
 }
 add_action( 'wp_footer', 'cmplz_show_banner_on_click' );
 
+add_filter( 'render_block_core/post-excerpt', function( $block_content, $block ) {
+    // 1. Comprobar si el bloque tiene la clase 'extracto-puro'
+    $classes = $block['attrs']['className'] ?? '';
+    
+    if ( strpos( $classes, 'extracto-puro' ) !== false ) {
+        // 2. Comprobar si la entrada NO tiene un extracto manual definido
+        $post_id = $block['context']['postId'] ?? get_the_ID();
+        
+        if ( ! has_excerpt( $post_id ) ) {
+            // Devolver vacío para que no se renderice el bloque
+            return '';
+        }
+    }
+
+    return $block_content;
+}, 10, 2 );
